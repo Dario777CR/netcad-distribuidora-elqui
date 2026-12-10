@@ -1,7 +1,7 @@
 # NETCAD ELQUI PRO — Infraestructura de Red Distribuidora Elqui SpA
 
 🌐 **Aplicación Web Interactiva (Demo en vivo):**  
-👉 **[Abrir Plataforma NETCAD ELQUI PRO](https://dario777cr.github.io/netcad-distribuidora-elqui/)**
+👉 **[Abrir Plataforma NETCAD ELQUI PRO](https://netcad-distribuidora-elqui.dario-carvajal-30.workers.dev)**
 
 ---
 
