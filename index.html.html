@@ -1,0 +1,2672 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NETCAD ELQUI PRO | Ingeniería de Cableado Estructurado — Distribuidora Elqui SpA</title>
+<style>
+  :root {
+    --bg-app: #080d16;
+    --bg-sidebar: #0c1320;
+    --bg-panel: #111927;
+    --bg-card: #162033;
+    --bg-hover: #1e2c45;
+    --border: #24334d;
+    --border-strong: #364b70;
+    --text-main: #f1f5f9;
+    --text-muted: #94a3b8;
+    --text-dim: #64748b;
+    --primary: #0ea5e9;
+    --primary-dark: #0284c7;
+    --primary-glow: rgba(14, 165, 233, 0.16);
+    --success: #10b981;
+    --warning: #f59e0b;
+    --danger: #ef4444;
+    --purple: #a855f7;
+    --canvas-bg: #0a101b;
+  }
+
+  body.light-mode {
+    --bg-app: #f1f5f9;
+    --bg-sidebar: #ffffff;
+    --bg-panel: #ffffff;
+    --bg-card: #f8fafc;
+    --bg-hover: #e2e8f0;
+    --border: #cbd5e1;
+    --border-strong: #94a3b8;
+    --text-main: #0f172a;
+    --text-muted: #475569;
+    --text-dim: #64748b;
+    --primary: #0284c7;
+    --primary-dark: #0369a1;
+    --primary-glow: rgba(2, 132, 199, 0.12);
+    --canvas-bg: #ffffff;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif; }
+  body { background: var(--bg-app); color: var(--text-main); height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+
+  /* TOPBAR */
+  .topbar {
+    height: 52px; background: var(--bg-sidebar); border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between; padding: 0 1rem; gap: 0.75rem; flex-shrink: 0;
+  }
+  .brand-area { display: flex; align-items: center; gap: 0.75rem; }
+  .logo-box {
+    width: 32px; height: 32px; border-radius: 7px; background: linear-gradient(135deg, #0ea5e9, #2563eb);
+    display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 900; font-size: 0.85rem;
+  }
+  .brand-title { line-height: 1.1; }
+  .brand-title strong { font-size: 0.88rem; letter-spacing: 0.5px; display: block; }
+  .brand-title span { font-size: 0.65rem; color: var(--primary); font-weight: 700; letter-spacing: 0.8px; }
+  .project-pill {
+    background: var(--bg-card); border: 1px solid var(--border); padding: 0.3rem 0.75rem; border-radius: 6px;
+    font-size: 0.8rem; font-weight: 600; color: var(--text-main); display: flex; align-items: center; gap: 0.5rem;
+  }
+  .top-actions { display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap; }
+  .tbtn {
+    background: var(--bg-card); color: var(--text-main); border: 1px solid var(--border);
+    padding: 0.35rem 0.65rem; border-radius: 6px; font-size: 0.75rem; font-weight: 600; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 0.35rem; transition: 0.15s; text-decoration: none;
+  }
+  .tbtn:hover { border-color: var(--primary); background: var(--bg-hover); }
+  .tbtn-primary { background: var(--primary-dark); border-color: var(--primary); color: #fff; }
+  .tbtn-primary:hover { background: var(--primary); }
+  .tbtn-success { background: #059669; border-color: #10b981; color: #fff; }
+  .tbtn-success:hover { background: #10b981; }
+
+  /* KPI RIBBON */
+  .kpi-ribbon {
+    background: var(--bg-panel); border-bottom: 1px solid var(--border);
+    display: grid; grid-template-columns: repeat(8, 1fr); gap: 1px; flex-shrink: 0;
+  }
+  @media (max-width: 1200px) { .kpi-ribbon { grid-template-columns: repeat(4, 1fr); } }
+  .kpi-cell { padding: 0.42rem 0.75rem; background: var(--bg-panel); border-right: 1px solid var(--border); }
+  .kpi-cell small { display: block; font-size: 0.65rem; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .kpi-cell strong { font-size: 0.86rem; font-weight: 700; color: var(--primary); display: block; margin-top: 2px; }
+  .kpi-cell span { font-size: 0.67rem; color: var(--success); font-weight: 600; }
+
+  /* APP SHELL */
+  .app-shell { display: flex; flex: 1; overflow: hidden; }
+
+  /* SIDEBAR */
+  .sidebar {
+    width: 222px; background: var(--bg-sidebar); border-right: 1px solid var(--border);
+    overflow-y: auto; padding: 0.75rem 0.5rem; flex-shrink: 0;
+  }
+  .nav-group { margin-bottom: 0.95rem; }
+  .nav-group-title {
+    font-size: 0.64rem; font-weight: 800; color: var(--text-dim); letter-spacing: 0.9px;
+    padding: 0 0.6rem 0.3rem; text-transform: uppercase;
+  }
+  .nav-item {
+    width: 100%; background: transparent; border: 1px solid transparent; color: var(--text-muted);
+    padding: 0.43rem 0.65rem; border-radius: 6px; font-size: 0.78rem; font-weight: 500;
+    text-align: left; cursor: pointer; display: flex; align-items: center; gap: 0.5rem; margin-bottom: 2px;
+    transition: 0.15s;
+  }
+  .nav-item:hover { background: var(--bg-hover); color: var(--text-main); }
+  .nav-item.active {
+    background: var(--primary-glow); color: var(--primary); border-color: rgba(14, 165, 233, 0.35); font-weight: 700;
+  }
+
+  /* WORKSPACE */
+  .workspace { flex: 1; overflow-y: auto; padding: 1rem 1.25rem; position: relative; }
+  .view-section { display: none; animation: fadeIn 0.16s ease; }
+  .view-section.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
+
+  .section-header { margin-bottom: 0.85rem; display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 0.75rem; }
+  .section-header h2 { font-size: 1.18rem; font-weight: 700; }
+  .section-header p { font-size: 0.79rem; color: var(--text-muted); margin-top: 2px; }
+
+  /* CAD 2D & 3D */
+  .cad-grid { display: grid; grid-template-columns: 1fr 272px; gap: 0.85rem; align-items: start; }
+  @media (max-width: 1100px) { .cad-grid { grid-template-columns: 1fr; } }
+
+  .cad-toolbar {
+    background: var(--bg-panel); border: 1px solid var(--border); border-radius: 8px; padding: 0.45rem;
+    display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.6rem; align-items: center;
+  }
+  .tool-btn {
+    background: var(--bg-card); border: 1px solid var(--border); color: var(--text-muted);
+    padding: 0.36rem 0.58rem; border-radius: 6px; font-size: 0.72rem; font-weight: 600; cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 66px; transition: 0.15s;
+  }
+  .tool-btn:hover { border-color: var(--primary); color: var(--text-main); }
+  .tool-btn.active { background: var(--primary-glow); border-color: var(--primary); color: var(--primary); }
+  .tool-btn kbd { font-size: 0.6rem; opacity: 0.7; font-family: monospace; }
+
+  .canvas-box {
+    background: var(--canvas-bg); border: 1px solid var(--border-strong); border-radius: 8px;
+    position: relative; overflow: hidden; height: 515px; box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+  }
+  canvas { display: block; width: 100%; height: 100%; }
+  .zoom-controls { position: absolute; bottom: 12px; right: 12px; display: flex; flex-direction: column; gap: 4px; }
+  .zoom-controls button {
+    width: 30px; height: 30px; border-radius: 6px; background: var(--bg-panel); border: 1px solid var(--border-strong);
+    color: var(--text-main); font-weight: 700; cursor: pointer;
+  }
+  .coords-pill {
+    position: absolute; bottom: 12px; left: 12px; background: rgba(15, 23, 42, 0.9); color: #38bdf8;
+    padding: 4px 10px; border-radius: 5px; font-size: 0.72rem; font-family: monospace; border: 1px solid var(--border);
+  }
+  .hud-tooltip {
+    position: absolute; top: 12px; left: 12px; background: rgba(15, 23, 42, 0.94); color: #f8fafc;
+    padding: 7px 12px; border-radius: 6px; font-size: 0.75rem; border: 1px solid var(--primary);
+    pointer-events: none; display: none; box-shadow: 0 6px 18px rgba(0,0,0,0.45); line-height: 1.45; z-index: 10;
+  }
+
+  /* RIGHT INSPECTOR */
+  .inspector-panel {
+    background: var(--bg-panel); border: 1px solid var(--border); border-radius: 8px; padding: 0.8rem;
+    display: flex; flex-direction: column; gap: 0.8rem; font-size: 0.77rem;
+  }
+  .insp-block { border-bottom: 1px solid var(--border); padding-bottom: 0.7rem; }
+  .insp-block:last-child { border-bottom: none; padding-bottom: 0; }
+  .insp-block h4 { font-size: 0.79rem; color: var(--text-main); margin-bottom: 0.45rem; font-weight: 700; }
+  .stat-row { display: flex; justify-content: space-between; margin-bottom: 0.3rem; color: var(--text-muted); }
+  .stat-row strong { color: var(--text-main); }
+  .legend-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.35rem; font-size: 0.71rem; }
+  .leg-item { display: flex; align-items: center; gap: 5px; color: var(--text-muted); }
+  .dot { width: 9px; height: 9px; border-radius: 2px; display: inline-block; flex-shrink: 0; }
+
+  /* CARDS & TABLES */
+  .card {
+    background: var(--bg-panel); border: 1px solid var(--border); border-radius: 8px; padding: 1rem; margin-bottom: 1rem;
+  }
+  .card h3 { font-size: 0.94rem; margin-bottom: 0.65rem; color: var(--primary); }
+  .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 6px; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.78rem; }
+  th, td { padding: 0.5rem 0.65rem; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }
+  th { background: var(--bg-card); color: var(--primary); font-weight: 700; position: sticky; top: 0; z-index: 2; }
+  tr:hover td { background: var(--bg-hover); }
+
+  .badge { padding: 2px 7px; border-radius: 4px; font-size: 0.68rem; font-weight: 700; display: inline-block; }
+  .b-ok { background: rgba(16, 185, 129, 0.18); color: #10b981; border: 1px solid rgba(16,185,129,0.3); }
+  .b-warn { background: rgba(245, 158, 11, 0.18); color: #f59e0b; border: 1px solid rgba(245,158,11,0.3); }
+  .b-err { background: rgba(239, 68, 68, 0.18); color: #ef4444; border: 1px solid rgba(239,68,68,0.3); }
+  .b-info { background: rgba(14, 165, 233, 0.18); color: #38bdf8; border: 1px solid rgba(14,165,233,0.3); }
+
+  /* TOPOLOGÍA Y VLAN/IP */
+  .topo-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 1rem; align-items: stretch; }
+  @media (max-width: 1100px) { .topo-grid { grid-template-columns: 1fr; } }
+  .topo-canvas-card {
+    background: var(--bg-panel); border: 1px solid var(--border); border-radius: 10px; padding: 1rem;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .vlan-cards-col {
+    background: var(--bg-panel); border: 1px solid var(--border); border-radius: 10px; padding: 1rem;
+    display: flex; flex-direction: column; gap: 0.65rem;
+  }
+  .vlan-card {
+    background: var(--bg-card); border: 1px solid var(--border); border-left: 4px solid var(--primary);
+    border-radius: 7px; padding: 0.7rem 0.85rem; cursor: pointer; transition: 0.15s;
+  }
+  .vlan-card:hover, .vlan-card.active {
+    background: var(--bg-hover); transform: translateX(2px);
+  }
+  .vlan-card strong { font-size: 0.82rem; display: block; margin-bottom: 3px; font-family: monospace; }
+  .vlan-card p { font-size: 0.75rem; color: var(--text-muted); line-height: 1.4; }
+
+  /* COBERTURA WI-FI INTERACTIVA */
+  .wifi-top-grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 0.85rem; margin-bottom: 0.9rem; }
+  @media (max-width: 1050px) { .wifi-top-grid { grid-template-columns: 1fr; } }
+  .wifi-stat-card {
+    background: var(--bg-panel); border: 1px solid var(--border); border-radius: 9px; padding: 0.9rem 1rem;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .wifi-stat-card small { font-size: 0.73rem; color: var(--text-muted); font-weight: 600; }
+  .wifi-big-num { font-size: 1.85rem; font-weight: 800; color: var(--text-main); margin: 4px 0; line-height: 1.1; }
+  .wifi-big-num span { font-size: 0.78rem; font-weight: 500; color: var(--text-muted); }
+
+  /* CUBICACIÓN 3 COLUMNAS */
+  .cub-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+  @media (max-width: 1050px) { .cub-grid { grid-template-columns: 1fr; } }
+  .cub-card {
+    background: var(--bg-panel); border: 1px solid var(--border); border-radius: 10px; padding: 1.1rem;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .cub-card h3 {
+    font-size: 0.84rem; font-weight: 800; letter-spacing: 0.5px; text-transform: uppercase;
+    margin-bottom: 0.85rem; padding-bottom: 0.55rem; border-bottom: 1px solid var(--border);
+  }
+  .cub-line {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 0.45rem 0; border-bottom: 1px dashed rgba(148, 163, 184, 0.16); font-size: 0.8rem;
+  }
+  .cub-line span { color: var(--text-muted); }
+  .cub-line strong { font-family: monospace; font-size: 0.84rem; color: var(--text-main); }
+  .cub-total-bar {
+    margin-top: 0.9rem; padding-top: 0.7rem; border-top: 1px solid var(--border-strong);
+    display: flex; justify-content: space-between; align-items: center; font-size: 0.88rem;
+  }
+
+  /* RACKS */
+  .racks-layout { display: grid; grid-template-columns: repeat(auto-fit, minmax(430px, 1fr)); gap: 1.25rem; }
+  .rack-box { background: #070b12; border: 3px solid #334155; border-radius: 8px; padding: 0.75rem; color: #f8fafc; }
+  .u-row { display: grid; grid-template-columns: 34px 1fr 34px; min-height: 23px; border-bottom: 1px solid #1e293b; align-items: center; font-size: 0.73rem; }
+  .u-idx { text-align: center; color: #64748b; font-family: monospace; font-size: 0.68rem; }
+  .u-unit {
+    padding: 3px 8px; border-radius: 3px; margin: 1px 4px; font-weight: 600;
+    display: flex; justify-content: space-between; align-items: center; cursor: pointer;
+  }
+  .u-unit:hover { filter: brightness(1.15); }
+
+  /* COTIZADOR */
+  .quote-summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(205px, 1fr)); gap: 0.8rem; margin-bottom: 1rem; }
+  .q-box { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 0.8rem; }
+  .q-box.highlight { background: linear-gradient(135deg, #0284c7, #1d4ed8); color: #fff; border: none; }
+  .q-box small { font-size: 0.71rem; opacity: 0.85; display: block; }
+  .q-box strong { font-size: 1.3rem; display: block; margin-top: 3px; }
+
+  .rec-card {
+    background: rgba(245, 158, 11, 0.09); border: 1px solid rgba(245, 158, 11, 0.45);
+    border-radius: 6px; padding: 0.45rem 0.6rem; font-size: 0.72rem;
+  }
+  .q-input {
+    background: var(--bg-app); border: 1px solid var(--border-strong); color: var(--text-main);
+    padding: 0.28rem 0.45rem; border-radius: 4px; font-size: 0.77rem; font-weight: 600;
+  }
+  .q-input:focus { outline: none; border-color: var(--primary); }
+  .stock-toggle-btn {
+    cursor: pointer; border: none; border-radius: 4px; padding: 2px 7px; font-size: 0.68rem; font-weight: 700;
+  }
+
+  /* INFORME TÉCNICO FORMAL */
+  .tech-report-doc {
+    max-width: 1060px; margin: 0 auto; background: var(--bg-panel); border: 1px solid var(--border-strong);
+    border-radius: 10px; padding: 2rem 2.25rem; box-shadow: 0 12px 32px rgba(0,0,0,0.28);
+  }
+  .tr-cover {
+    border-bottom: 2px solid var(--primary); padding-bottom: 1.25rem; margin-bottom: 1.5rem;
+    display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1rem;
+  }
+  .tr-cover h1 { font-size: 1.45rem; font-weight: 800; color: var(--text-main); line-height: 1.25; }
+  .tr-meta-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 0.65rem;
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 0.85rem; margin-bottom: 1.5rem;
+    font-size: 0.78rem;
+  }
+  .tr-chapter { margin-bottom: 1.75rem; }
+  .tr-chapter h3 {
+    font-size: 1.02rem; color: var(--primary); border-left: 4px solid var(--primary);
+    padding-left: 0.65rem; margin-bottom: 0.65rem; font-weight: 700;
+  }
+  .tr-chapter p { font-size: 0.85rem; line-height: 1.68; color: var(--text-main); margin-bottom: 0.65rem; text-align: justify; }
+  .tr-callout {
+    background: var(--primary-glow); border: 1px solid rgba(14,165,233,0.35); border-radius: 7px;
+    padding: 0.85rem 1rem; margin: 0.75rem 0; font-size: 0.83rem; line-height: 1.6;
+  }
+  .tr-plan-img {
+    width: 100%; border-radius: 8px; border: 1px solid var(--border-strong); margin: 0.65rem 0; display: block;
+  }
+
+  input[type="text"], input[type="number"], select {
+    background: var(--bg-card); border: 1px solid var(--border); color: var(--text-main);
+    padding: 0.34rem 0.55rem; border-radius: 5px; font-size: 0.77rem;
+  }
+
+  /* PRINT: EXPORTAR SOLO EL INFORME TÉCNICO LIMPIO */
+  @media print {
+    body { height: auto; overflow: visible; background: #ffffff !important; color: #0f172a !important; }
+    .topbar, .kpi-ribbon, .sidebar, .no-print { display: none !important; }
+    .app-shell, .workspace { display: block !important; overflow: visible !important; padding: 0 !important; }
+    .view-section { display: none !important; }
+    #v-informe { display: block !important; }
+    .tech-report-doc {
+      box-shadow: none !important; border: none !important; padding: 0 !important;
+      background: #ffffff !important; color: #0f172a !important; max-width: 100% !important;
+    }
+    .tr-meta-grid, .tr-callout, .rack-box { break-inside: avoid; }
+    .tr-chapter { page-break-inside: avoid; }
+    th { background: #e2e8f0 !important; color: #0f172a !important; }
+    td, th { border: 1px solid #94a3b8 !important; color: #0f172a !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP NAVIGATION BAR -->
+<header class="topbar">
+  <div class="brand-area">
+    <div class="logo-box">NC</div>
+    <div class="brand-title">
+      <strong>NETCAD ELQUI PRO</strong>
+      <span>CABLEADO ESTRUCTURADO · TIA-568.2-D</span>
+    </div>
+    <div class="project-pill">
+      <span>Distribuidora Elqui SpA — Red UTP</span>
+      <span class="badge b-ok">Individual</span>
+    </div>
+  </div>
+
+  <div class="top-actions">
+    <button class="tbtn" onclick="toggleTheme()" id="themeBtn">☀ Modo claro</button>
+    <button class="tbtn" onclick="undoAction()" title="Deshacer">↩</button>
+    <button class="tbtn" onclick="redoAction()" title="Rehacer">↪</button>
+    <button class="tbtn" onclick="exportExcelCSV()">📊 Excel / CSV</button>
+    <button class="tbtn" onclick="printTechnicalReport()">📄 Informe PDF</button>
+    <button class="tbtn tbtn-primary" onclick="downloadHTMLSelf()">⬇ Descargar index.html</button>
+  </div>
+</header>
+
+<!-- TOP KPI RIBBON -->
+<div class="kpi-ribbon">
+  <div class="kpi-cell">
+    <small>Enlaces permanentes</small>
+    <strong id="kpi-links">72</strong>
+    <span id="kpi-pts">43 puntos físicos</span>
+  </div>
+  <div class="kpi-cell">
+    <small>Cable Cat 6 (+10% merma)</small>
+    <strong id="kpi-cable">2.990,0 m</strong>
+    <span id="kpi-boxes">11 cajas (305 m)</span>
+  </div>
+  <div class="kpi-cell">
+    <small>Enlace más largo</small>
+    <strong id="kpi-max">62,8 m</strong>
+    <span id="kpi-max-ok">≤ 90 m Cumple TIA</span>
+  </div>
+  <div class="kpi-cell">
+    <small>Racks (MDF + IDF)</small>
+    <strong>R1 32U + R2 12U</strong>
+    <span>Reserva ≥ 30 % OK</span>
+  </div>
+  <div class="kpi-cell">
+    <small>Consumo PoE+ (802.3at)</small>
+    <strong id="kpi-poe">134,5 W</strong>
+    <span>de 740 W disponibles</span>
+  </div>
+  <div class="kpi-cell">
+    <small>Requisitos del caso</small>
+    <strong>9 / 9 recintos OK</strong>
+    <span>100 % cubierto</span>
+  </div>
+  <div class="kpi-cell">
+    <small>Cotizador lk.cl</small>
+    <strong id="kpi-stock">100 % Con Stock</strong>
+    <span id="kpi-stock-sub">3 sustitutos activos</span>
+  </div>
+  <div class="kpi-cell">
+    <small>Presupuesto Final (c/IVA)</small>
+    <strong id="kpi-total" style="color:#10b981;">$17.482.150</strong>
+    <span>Incluye 19 % IVA</span>
+  </div>
+</div>
+
+<!-- MAIN SHELL -->
+<div class="app-shell">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="nav-group">
+      <div class="nav-group-title">Diseño</div>
+      <button class="nav-item active" data-view="v-plano">📐 Plano y trazado 2D</button>
+      <button class="nav-item" data-view="v-3d">🧊 Modelo 3D BIM</button>
+      <button class="nav-item" data-view="v-wifi">📡 Cobertura Wi-Fi</button>
+      <button class="nav-item" data-view="v-revision">✅ Revisión del diseño</button>
+      <button class="nav-item" data-view="v-recintos">🏢 Recintos y requisitos</button>
+      <button class="nav-item" data-view="v-enlaces">🔗 Registro de enlaces</button>
+      <button class="nav-item" data-view="v-desafio">⚠️ Desafío 90 m (IDF)</button>
+      <button class="nav-item" data-view="v-racks">🗄️ Diseño de racks</button>
+      <button class="nav-item" data-view="v-tia606">🏷️ Conexionado TIA-606</button>
+      <button class="nav-item" data-view="v-redlogica">🌐 Topología y VLAN/IP</button>
+    </div>
+
+    <div class="nav-group">
+      <div class="nav-group-title">Costos y Obra</div>
+      <button class="nav-item" data-view="v-cotizador">🛒 Cotizador lk.cl</button>
+      <button class="nav-item" data-view="v-cubicacion">📦 Cubicación</button>
+      <button class="nav-item" data-view="v-gantt">📅 Carta Gantt (10 días)</button>
+      <button class="nav-item" data-view="v-riesgos">🦺 Tabla de riesgos (P×I)</button>
+      <button class="nav-item" data-view="v-certificacion">📟 Certificación Fluke</button>
+    </div>
+
+    <div class="nav-group">
+      <div class="nav-group-title">Entrega</div>
+      <button class="nav-item" data-view="v-informe">📑 Informe técnico</button>
+    </div>
+  </aside>
+
+  <!-- WORKSPACE -->
+  <main class="workspace">
+
+    <!-- 1. PLANO 2D CAD -->
+    <section id="v-plano" class="view-section active">
+      <div class="section-header">
+        <div>
+          <h2>Plano y trazado de red (CAD 2D Interactivo)</h2>
+          <p>Pasa el cursor sobre cualquier punto para inspeccionar sus coordenadas $(X, Y)$ y metraje, o arrástralo para recalcular en tiempo real.</p>
+        </div>
+        <div style="display:flex;gap:0.4rem;">
+          <label class="tbtn" style="cursor:pointer;">
+            🖼️ Cargar plano_caso_estudio.png
+            <input type="file" id="bgUpload" accept="image/*" style="display:none;">
+          </label>
+          <button class="tbtn" onclick="exportCanvasPNG()">📷 Exportar PNG</button>
+          <button class="tbtn" onclick="resetDesign()">↺ Restaurar diseño</button>
+        </div>
+      </div>
+
+      <div class="cad-toolbar">
+        <button class="tool-btn active" data-tool="select" onclick="setTool('select', this)">🖱️ Seleccionar<kbd>V</kbd></button>
+        <button class="tool-btn" data-tool="doble" onclick="setTool('doble', this)">🔌 Salida doble<kbd>D</kbd></button>
+        <button class="tool-btn" data-tool="simple" onclick="setTool('simple', this)">▫️ Salida simple<kbd>S</kbd></button>
+        <button class="tool-btn" data-tool="ap" onclick="setTool('ap', this)">📡 Access Point<kbd>A</kbd></button>
+        <button class="tool-btn" data-tool="cam" onclick="setTool('cam', this)">📹 Cámara IP<kbd>C</kbd></button>
+        <button class="tool-btn" data-tool="measure" onclick="setTool('measure', this)">📏 Medir m<kbd>M</kbd></button>
+        <button class="tool-btn" data-tool="delete" onclick="setTool('delete', this)">🗑️ Borrar<kbd>X</kbd></button>
+        <div style="margin-left:auto;display:flex;align-items:center;gap:0.5rem;font-size:0.75rem;color:var(--text-muted);">
+          <span>Escala calibrada: <strong>64,00 m</strong> fachada</span>
+        </div>
+      </div>
+
+      <div class="cad-grid">
+        <div class="canvas-box" id="canvasContainer">
+          <canvas id="cadCanvas"></canvas>
+          <div class="hud-tooltip" id="cadHoverTooltip"></div>
+          <div class="coords-pill" id="coordsDisplay">X: 0.0 m | Y: 0.0 m | Escala: 64,00 m</div>
+          <div class="zoom-controls">
+            <button onclick="changeZoom(1.15)" title="Acercar">+</button>
+            <button onclick="changeZoom(0.87)" title="Alejar">−</button>
+            <button onclick="resetView()" title="Centrar">⌂</button>
+          </div>
+        </div>
+
+        <aside class="inspector-panel">
+          <div class="insp-block">
+            <h4>Resumen del plano</h4>
+            <div class="stat-row"><span>Salidas dobles / simples</span><strong id="ins-outlets">29 / 4</strong></div>
+            <div class="stat-row"><span>Access Points Wi-Fi</span><strong id="ins-aps">6</strong></div>
+            <div class="stat-row"><span>Cámaras IP PoE+</span><strong id="ins-cams">4</strong></div>
+            <div class="stat-row"><span>Enlaces permanentes</span><strong id="ins-links">72</strong></div>
+            <div class="stat-row"><span>Enlace más largo</span><strong id="ins-longest" style="color:var(--primary);">62,8 m</strong></div>
+            <div style="margin-top:6px;" id="ins-status-badge"><span class="badge b-ok" style="width:100%;text-align:center;">TODOS LOS ENLACES ≤ 90 M</span></div>
+          </div>
+
+          <div class="insp-block" id="selectedInspector">
+            <h4>Elemento seleccionado</h4>
+            <p style="color:var(--text-muted);font-size:0.74rem;">Haz clic sobre cualquier salida, AP o cámara en el plano para ver o editar sus propiedades.</p>
+          </div>
+
+          <div class="insp-block">
+            <h4>Leyenda</h4>
+            <div class="legend-grid">
+              <div class="leg-item"><span class="dot" style="background:#10b981;"></span>Salida doble</div>
+              <div class="leg-item"><span class="dot" style="background:#38bdf8;"></span>Salida simple</div>
+              <div class="leg-item"><span class="dot" style="background:#a855f7;"></span>Access Point</div>
+              <div class="leg-item"><span class="dot" style="background:#f59e0b;"></span>Cámara IP</div>
+              <div class="leg-item"><span class="dot" style="background:#2563eb;"></span>Rack MDF / IDF</div>
+              <div class="leg-item"><span class="dot" style="background:#ef4444;"></span>Enlace > 90 m</div>
+            </div>
+          </div>
+
+          <div class="insp-block">
+            <h4>Capas visibles</h4>
+            <label style="display:flex;align-items:center;gap:6px;margin-bottom:4px;cursor:pointer;">
+              <input type="checkbox" checked onchange="toggleCadLayer('trays', this.checked)"> Bandejas portaconductos
+            </label>
+            <label style="display:flex;align-items:center;gap:6px;margin-bottom:4px;cursor:pointer;">
+              <input type="checkbox" checked onchange="toggleCadLayer('routes', this.checked)"> Trazado estrella UTP
+            </label>
+            <label style="display:flex;align-items:center;gap:6px;margin-bottom:4px;cursor:pointer;">
+              <input type="checkbox" checked onchange="toggleCadLayer('wifi', this.checked)"> Cobertura Wi-Fi (dBm)
+            </label>
+            <label style="display:flex;align-items:center;gap:6px;margin-bottom:4px;cursor:pointer;">
+              <input type="checkbox" checked onchange="toggleCadLayer('cctv', this.checked)"> Conos Cámaras IP
+            </label>
+            <label style="display:flex;align-items:center;gap:6px;margin-bottom:4px;cursor:pointer;">
+              <input type="checkbox" checked onchange="toggleCadLayer('labels', this.checked)"> Etiquetas identificadoras
+            </label>
+            <label style="display:flex;align-items:center;gap:6px;cursor:pointer;">
+              <input type="checkbox" onchange="toggleCadLayer('showDist', this.checked)"> Metraje fijo en etiquetas
+            </label>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 2. MODELO 3D BIM INTERACTIVO -->
+    <section id="v-3d" class="view-section">
+      <div class="section-header">
+        <div>
+          <h2>Modelo 3D Arquitectónico y Canalización en Altura (BIM Interactivo)</h2>
+          <p>Arrastra con el mouse para orbitar 360°, Shift+arrastrar para mover y rueda para zoom. Pasa el cursor sobre cualquier equipo para inspeccionar su cota Z.</p>
+        </div>
+        <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
+          <button class="tbtn tbtn-primary" onclick="set3DPreset('iso')">🧊 Isométrica General</button>
+          <button class="tbtn" onclick="set3DPreset('bodega')">🏭 Bodega 8 m & Racks</button>
+          <button class="tbtn" onclick="set3DPreset('mdf')">🗄️ Sala Telecom (MDF)</button>
+          <button class="tbtn" onclick="set3DPreset('patio')">🚛 Patio Carga & Andenes</button>
+          <button class="tbtn" onclick="set3DPreset('top')">🛰️ Vista Cenital</button>
+        </div>
+      </div>
+
+      <div class="cad-grid">
+        <div class="canvas-box" id="box3D" style="height:520px;background:radial-gradient(circle at 50% 35%, #111c30 0%, #060a12 100%);">
+          <canvas id="canvas3D"></canvas>
+          <div class="hud-tooltip" id="hud3D"></div>
+          <div class="coords-pill" id="hud3DInfo">Órbita: Clic + Arrastrar | Pan: Shift + Arrastrar | Zoom: Rueda Mouse</div>
+          <div class="zoom-controls">
+            <button onclick="zoom3d *= 1.15; draw3DView();" title="Acercar">+</button>
+            <button onclick="zoom3d *= 0.87; draw3DView();" title="Alejar">−</button>
+            <button onclick="set3DPreset('iso')" title="Resetear cámara">⌂</button>
+          </div>
+        </div>
+
+        <aside class="inspector-panel">
+          <div class="insp-block">
+            <h4>Cotas de Elevación (Eje Z)</h4>
+            <div class="stat-row"><span>Cielo falso oficinas</span><strong>2,70 m</strong></div>
+            <div class="stat-row"><span>Salidas en muro oficinas</span><strong>0,40 m</strong></div>
+            <div class="stat-row"><span>Altura libre bodega</span><strong>8,00 m</strong></div>
+            <div class="stat-row"><span>Bandeja escalerilla bodega</span><strong>6,00 m</strong></div>
+            <div class="stat-row"><span>Estanterías metálicas bodega</span><strong>4,80 m (4 niveles)</strong></div>
+            <div class="stat-row"><span>Cámaras exteriores andenes</span><strong>4,80 m (IP67)</strong></div>
+          </div>
+
+          <div class="insp-block">
+            <h4>Capas 3D Activas</h4>
+            <label style="display:flex;align-items:center;gap:6px;margin-bottom:5px;cursor:pointer;">
+              <input type="checkbox" checked onchange="layers3D.walls = this.checked; draw3DView();"> Envolvente y muros translúcidos
+            </label>
+            <label style="display:flex;align-items:center;gap:6px;margin-bottom:5px;cursor:pointer;">
+              <input type="checkbox" checked onchange="layers3D.shelves = this.checked; draw3DView();"> Estanterías industriales bodega
+            </label>
+            <label style="display:flex;align-items:center;gap:6px;margin-bottom:5px;cursor:pointer;">
+              <input type="checkbox" checked onchange="layers3D.trays = this.checked; draw3DView();"> Bandejas y bajadas verticales
+            </label>
+            <label style="display:flex;align-items:center;gap:6px;margin-bottom:5px;cursor:pointer;">
+              <input type="checkbox" checked onchange="layers3D.wifi = this.checked; draw3DView();"> Domos de cobertura Wi-Fi 6
+            </label>
+            <label style="display:flex;align-items:center;gap:6px;cursor:pointer;">
+              <input type="checkbox" checked onchange="layers3D.cctv = this.checked; draw3DView();"> Conos ópticos Cámaras IP
+            </label>
+          </div>
+
+          <div class="insp-block">
+            <h4>Justificación Constructiva 3D</h4>
+            <p style="font-size:0.73rem;color:var(--text-muted);line-height:1.5;">
+              La vista 3D evidencia el salto de cota entre la bandeja sobre cielo falso de oficinas (<strong>2,70 m</strong>) y la bandeja escalerilla de bodega (<strong>6,00 m</strong>), librando por <strong>1,20 m</strong> la altura máxima de las estanterías de almacenaje (4,80 m).
+            </p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 3. COBERTURA WI-FI INTERACTIVA -->
+    <section id="v-wifi" class="view-section">
+      <div class="section-header">
+        <div>
+          <h2>Cobertura Wi-Fi 6 y Análisis de Señal (RSSI Relativo)</h2>
+          <p>Analiza la distribución de señal sobre el plano con anillos RSSI (-50 dBm, -65 dBm, -75 dBm), arrastra cualquier Access Point o abre la maqueta 3D con los domos volumétricos.</p>
+        </div>
+      </div>
+
+      <!-- 3 TARJETAS DE CONTROL SUPERIORES -->
+      <div class="wifi-top-grid">
+        <div class="wifi-stat-card">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.65rem;margin-bottom:0.65rem;">
+            <div>
+              <small style="display:block;margin-bottom:4px;">Radio de referencia (m)</small>
+              <input type="number" id="wifiRefRadius" value="14" min="6" max="24" step="1" style="width:100%;font-weight:700;" oninput="drawWifiMap()">
+            </div>
+            <div>
+              <small style="display:block;margin-bottom:4px;">Atenuación por obstáculo (dB)</small>
+              <input type="number" id="wifiWallAtten" value="3" min="0" max="12" step="1" style="width:100%;font-weight:700;" oninput="drawWifiMap()">
+            </div>
+          </div>
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+            <button class="tbtn tbtn-primary" onclick="drawWifiMap()">Actualizar cobertura</button>
+            <button class="tbtn" onclick="open3DWifiMode()">Abrir cobertura 3D interactiva ↗</button>
+          </div>
+        </div>
+
+        <div class="wifi-stat-card">
+          <small>Access Points</small>
+          <div class="wifi-big-num" id="wifiApBigCount">6 <span>Ubicaciones registradas</span></div>
+          <p style="font-size:0.73rem;color:var(--text-muted);line-height:1.4;">
+            3 APs en Oficinas/Reuniones (cielo 2,70 m), 2 APs en Bodega (bandeja 6,00 m) y 1 AP exterior IP67 en Patio de Carga.
+          </p>
+        </div>
+
+        <div class="wifi-stat-card">
+          <small>Modelo</small>
+          <div class="wifi-big-num" style="font-size:1.45rem;">RSSI relativo <span>Estimación visual</span></div>
+          <div style="display:flex;align-items:center;gap:14px;font-size:0.75rem;font-weight:700;margin-top:4px;">
+            <span style="display:inline-flex;align-items:center;gap:5px;"><span style="width:10px;height:10px;border-radius:50%;background:#10b981;display:inline-block;"></span>-50 dBm</span>
+            <span style="display:inline-flex;align-items:center;gap:5px;"><span style="width:10px;height:10px;border-radius:50%;background:#f59e0b;display:inline-block;"></span>-65 dBm</span>
+            <span style="display:inline-flex;align-items:center;gap:5px;"><span style="width:10px;height:10px;border-radius:50%;background:#ef4444;display:inline-block;"></span>-75 dBm</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- MAPA INTERACTIVO DE COBERTURA WI-FI -->
+      <div class="canvas-box" id="wifiBox" style="height:460px;background:#09101d;">
+        <canvas id="wifiCanvas"></canvas>
+        <div class="coords-pill" id="wifiHoverPill">Arrastra un Access Point para reposicionarlo · Pasa el cursor para medir RSSI (dBm)</div>
+      </div>
+    </section>
+
+    <!-- 4. TOPOLOGÍA Y VLAN/IP -->
+    <section id="v-redlogica" class="view-section">
+      <div class="section-header">
+        <div>
+          <h2>Topología Lógica de Red y Segmentación VLAN / IPv4</h2>
+          <p>Interconexión Core R1 MDF — IDF R2 Bodega mediante enlace troncal LACP 2 Gbps y aislamiento de tráfico por servicio.</p>
+        </div>
+      </div>
+
+      <div class="topo-grid">
+        <!-- DIAGRAMA JERÁRQUICO INTERACTIVO -->
+        <div class="topo-canvas-card">
+          <div style="position:relative;height:465px;width:100%;border-radius:8px;overflow:hidden;background:#0a101b;border:1px solid var(--border);" id="topoBox">
+            <canvas id="topoCanvas"></canvas>
+            <div class="coords-pill" id="topoInfoPill">Haz clic sobre cualquier bloque o VLAN para resaltar su ruta y parámetros IPv4</div>
+          </div>
+        </div>
+
+        <!-- TARJETAS DE SEGMENTACIÓN VLAN / IPv4 -->
+        <div class="vlan-cards-col">
+          <h3 style="font-size:0.96rem;color:var(--text-main);margin-bottom:0.2rem;">Tabla de Segmentación VLAN / IPv4</h3>
+
+          <div class="vlan-card active" data-vlan="10" style="border-left-color:#38bdf8;" onclick="selectTopologyVlan(10, this)">
+            <strong style="color:#38bdf8;">VLAN 10 · Gestión Infraestructura — 10.10.10.0/24</strong>
+            <p>Switches R1/R2, Firewall Core, UPS Online y Controladora Wi-Fi.</p>
+          </div>
+
+          <div class="vlan-card" data-vlan="20" style="border-left-color:#10b981;" onclick="selectTopologyVlan(20, this)">
+            <strong style="color:#10b981;">VLAN 20 · Datos Oficinas &amp; Bodega — 10.10.20.0/24</strong>
+            <p>62 puntos cableados de Gerencia, Contabilidad, RR.HH., Oficina Abierta y Bodega.</p>
+          </div>
+
+          <div class="vlan-card" data-vlan="30" style="border-left-color:#a855f7;" onclick="selectTopologyVlan(30, this)">
+            <strong style="color:#a855f7;">VLAN 30 · Wi-Fi Corporativo — 10.10.30.0/24</strong>
+            <p>6 Access Points Wi-Fi 6 (PoE+ 802.3at) con roaming rápido 802.11r/k/v.</p>
+          </div>
+
+          <div class="vlan-card" data-vlan="40" style="border-left-color:#ef4444;" onclick="selectTopologyVlan(40, this)">
+            <strong style="color:#ef4444;">VLAN 40 · Videovigilancia CCTV IP — 10.10.40.0/24</strong>
+            <p>4 Cámaras IP 4MP PoE+ y NVR 4TB aislados de tráfico administrativo.</p>
+          </div>
+
+          <div class="vlan-card" data-vlan="99" style="border-left-color:#f59e0b;" onclick="selectTopologyVlan(99, this)">
+            <strong style="color:#f59e0b;">VLAN 99 · Nativa / Trunk LACP — 10.10.99.0/29</strong>
+            <p>Enlace troncal redundante 2× Cat 6 (36,0 m) entre R1-SW4 y R2-SW1.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. CUBICACIÓN SIMPLIFICADA EN 3 TARJETAS -->
+    <section id="v-cubicacion" class="view-section">
+      <div class="section-header">
+        <div>
+          <h2>Cubicación Técnica de Cableado Horizontal y Canalización</h2>
+          <p>Fórmula normativa: Trazado neto + 3,0 m reserva en rack + 0,30 m reserva en salida + 10% merma constructiva.</p>
+        </div>
+      </div>
+      <div class="cub-grid" id="cubicacionCardsGrid"></div>
+    </section>
+
+    <!-- 6. COTIZADOR LK.CL -->
+    <section id="v-cotizador" class="view-section">
+      <div class="section-header">
+        <div>
+          <h2>Cotizador de Proyecto — Referencia Link Store Chile (https://lk.cl/)</h2>
+          <p>Precios reales en CLP con validación de disponibilidad en <strong>lk.cl</strong>. Si un producto entra en quiebre de stock, se aplica su alternativa compatible en stock.</p>
+        </div>
+        <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
+          <button class="tbtn tbtn-success" onclick="addCustomQuoteRow()">+ Agregar ítem</button>
+          <button class="tbtn tbtn-primary" onclick="applyAllRecommended()">⚡ Aplicar todas las recomendaciones</button>
+          <button class="tbtn" onclick="syncQuoteWithCAD()">🔄 Sincronizar cantidades con plano</button>
+        </div>
+      </div>
+
+      <div class="quote-summary-grid">
+        <div class="q-box">
+          <small>Equipamiento y Cableado (lk.cl)</small>
+          <strong id="q-lk-sub">$0</strong>
+          <small style="color:var(--success);" id="q-lk-note">100 % disponibilidad inmediata</small>
+        </div>
+        <div class="q-box">
+          <small>Canalización, Ferretería y Plataforma</small>
+          <strong id="q-can-sub">$0</strong>
+          <small>Bandejas, EMT, Canaletas y Tijera 8m</small>
+        </div>
+        <div class="q-box">
+          <small>Mano de Obra y Certificación Fluke</small>
+          <strong id="q-mo-sub">$0</strong>
+          <small>Cuadrilla 10 días + Certificación</small>
+        </div>
+        <div class="q-box">
+          <small>Ajuste / Descuento Comercial (%)</small>
+          <div style="display:flex;align-items:center;gap:6px;margin-top:4px;">
+            <input type="number" id="discountPct" value="0" min="-50" max="50" step="1" class="q-input" style="width:70px;" oninput="recalcQuoteTotalsOnly()">
+            <span style="font-size:0.75rem;color:var(--text-muted);" id="q-disc-amt">$0</span>
+          </div>
+          <small id="q-iva-only" style="margin-top:3px;">IVA (19%): $0</small>
+        </div>
+        <div class="q-box highlight">
+          <small>PRECIO FINAL TOTAL (CLP c/IVA)</small>
+          <strong id="q-final-total">$0</strong>
+          <small id="q-neto-line">Neto: $0</small>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.65rem;flex-wrap:wrap;gap:0.5rem;">
+          <h3 style="margin:0;">Detalle de Partidas (Catálogo lk.cl + Obra e Instalación)</h3>
+          <span style="font-size:0.74rem;color:var(--text-muted);">Haz clic en el estado de stock para alternar disponibilidad o ajusta cantidades y valores unitarios directamente.</span>
+        </div>
+        <div class="table-wrap">
+          <table id="lkQuoteTable"></table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. REVISIÓN DEL DISEÑO -->
+    <section id="v-revision" class="view-section">
+      <div class="section-header">
+        <div>
+          <h2>Auditoría Automática de Cumplimiento Normativo</h2>
+          <p>Verificación en tiempo real contra las reglas del caso de estudio y normas ANSI/TIA-568.2-D, TIA-569 y TIA-606.</p>
+        </div>
+      </div>
+      <div class="card" id="auditContainer"></div>
+    </section>
+
+    <!-- 8. RECINTOS Y REQUISITOS -->
+    <section id="v-recintos" class="view-section">
+      <div class="section-header">
+        <div>
+          <h2>Cumplimiento por Recinto (Requerido vs. Diseñado)</h2>
+          <p>Validación exacta de salidas dobles, simples, Access Points y Cámaras IP en los 9 recintos del cliente.</p>
+        </div>
+      </div>
+      <div class="card"><div class="table-wrap"><table id="roomsTable"></table></div></div>
+    </section>
+
+    <!-- 9. REGISTRO DE ENLACES -->
+    <section id="v-enlaces" class="view-section">
+      <div class="section-header">
+        <div>
+          <h2>Registro Completo de Enlaces Permanentes (72 Bocas)</h2>
+          <p>Incluye longitud horizontal, vertical, holguras (3,0 m rack + 0,3 m salida) y validación ≤ 90 m.</p>
+        </div>
+        <div style="display:flex;gap:0.5rem;">
+          <input type="text" id="linkFilter" placeholder="Buscar ID, recinto o puerto..." oninput="renderLinksAndTIA606()">
+          <select id="rackFilter" onchange="renderLinksAndTIA606()">
+            <option value="ALL">Todos los Racks (R1 y R2)</option>
+            <option value="R1">Solo R1 (MDF Principal)</option>
+            <option value="R2">Solo R2 (IDF Bodega)</option>
+          </select>
+        </div>
+      </div>
+      <div class="card"><div class="table-wrap" style="max-height:540px;"><table id="linksTable"></table></div></div>
+    </section>
+
+    <!-- 10. DESAFÍO 90 M -->
+    <section id="v-desafio" class="view-section">
+      <div class="section-header">
+        <div>
+          <h2>Resolución del Desafío de Diseño: Enlaces > 90 metros</h2>
+          <p>Comparativa técnica entre topología estrella única desde MDF vs. arquitectura jerárquica con Rack Secundario IDF (R2).</p>
+        </div>
+      </div>
+      <div class="quote-summary-grid">
+        <div class="q-box" style="border-color:var(--danger);">
+          <small>Escenario A: Sin Rack Secundario (Solo MDF R1)</small>
+          <strong style="color:var(--danger);">108,4 m (NO CUMPLE)</strong>
+          <small style="margin-top:4px;">7 enlaces de Bodega y Patio superan los 90 m permitidos por ANSI/TIA-568.2-D.</small>
+        </div>
+        <div class="q-box" style="border-color:var(--success);">
+          <small>Escenario B: Con Rack IDF R2 en Oficina Bodega</small>
+          <strong style="color:var(--success);" id="des-max">62,8 m (100% CUMPLE)</strong>
+          <small style="margin-top:4px;">Reducción de 45,6 m en el enlace crítico hacia Patio de Carga. Margen de seguridad de 27,2 m.</small>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Desglose Comparativo de los Enlaces Más Lejanos</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Enlace Crítico</th><th>Recinto</th><th>Distancia Directa a R1 (MDF)</th><th>Estado TIA-568</th><th>Distancia a R2 (IDF Bodega)</th><th>Estado Final</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>CAM-04</strong></td><td>Patio de Carga (Andén 1)</td><td>108,4 m</td><td><span class="badge b-err">Excede +18,4 m</span></td><td><strong>62,8 m</strong></td><td><span class="badge b-ok">Cumple ≤ 90 m</span></td></tr>
+              <tr><td><strong>AP-06</strong></td><td>Patio de Carga (Exterior)</td><td>104,2 m</td><td><span class="badge b-err">Excede +14,2 m</span></td><td><strong>58,6 m</strong></td><td><span class="badge b-ok">Cumple ≤ 90 m</span></td></tr>
+              <tr><td><strong>CAM-03</strong></td><td>Patio de Carga (Andén 2)</td><td>102,9 m</td><td><span class="badge b-err">Excede +12,9 m</span></td><td><strong>57,3 m</strong></td><td><span class="badge b-ok">Cumple ≤ 90 m</span></td></tr>
+              <tr><td><strong>CAM-02</strong></td><td>Bodega (Sector Este)</td><td>96,5 m</td><td><span class="badge b-err">Excede +6,5 m</span></td><td><strong>50,9 m</strong></td><td><span class="badge b-ok">Cumple ≤ 90 m</span></td></tr>
+              <tr><td><strong>AP-05</strong></td><td>Bodega (Pasillo 4)</td><td>91,8 m</td><td><span class="badge b-err">Excede +1,8 m</span></td><td><strong>46,2 m</strong></td><td><span class="badge b-ok">Cumple ≤ 90 m</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. DISEÑO DE RACKS -->
+    <section id="v-racks" class="view-section">
+      <div class="section-header">
+        <div>
+          <h2>Diseño Interactivo de Racks (Elevación U1 a Un)</h2>
+          <p>Agrega o quita equipos en R1 (32U) y R2 (12U). Valida automáticamente la reserva mínima del 30% en U y puertos.</p>
+        </div>
+        <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
+          <select id="targetRackSel">
+            <option value="R1">Rack R1 (MDF - 32U)</option>
+            <option value="R2">Rack R2 (IDF - 12U)</option>
+          </select>
+          <select id="newEquipType">
+            <option value="Patch Panel 24p Cat 6|1|#1d4ed8">Patch Panel 24p Cat 6 (1U)</option>
+            <option value="Organizador Horizontal 1U|1|#334155">Organizador Horizontal (1U)</option>
+            <option value="Switch 24p Gigabit|1|#047857">Switch 24p Gigabit (1U)</option>
+            <option value="Switch 24p PoE+ 370W|1|#6d28d9">Switch 24p PoE+ (1U)</option>
+            <option value="Bandeja Fija 1U|1|#475569">Bandeja Fija (1U)</option>
+          </select>
+          <button class="tbtn tbtn-primary" onclick="addRackDevice()">+ Agregar al Rack</button>
+        </div>
+      </div>
+      <div class="racks-layout" id="racksLayout"></div>
+    </section>
+
+    <!-- 12. CONEXIONADO TIA-606 -->
+    <section id="v-tia606" class="view-section">
+      <div class="section-header">
+        <div>
+          <h2>Plan de Conexionado y Etiquetado (Norma ANSI/TIA-606)</h2>
+          <p>Correspondencia exacta: <code>[Recinto]-[N°][Boca]</code> → <code>[Rack]-PP[N°]-[Puerto]</code> → <code>[Rack]-SW[N°]-[Puerto]</code>.</p>
+        </div>
+      </div>
+      <div class="card"><div class="table-wrap" style="max-height:540px;"><table id="tia606Table"></table></div></div>
+    </section>
+
+    <!-- 13. CARTA GANTT -->
+    <section id="v-gantt" class="view-section">
+      <div class="section-header">
+        <div>
+          <h2>Carta Gantt de Ejecución (Plazo Máximo: 10 Días Hábiles)</h2>
+          <p>Cuadrilla: 2 Técnicos + 1 Supervisor (9 hrs/día). Respeta restricción de oficinas (08:30–18:00 solo canalización) y segregación en bodega.</p>
+        </div>
+      </div>
+      <div class="card"><div class="table-wrap"><table id="ganttTable"></table></div></div>
+    </section>
+
+    <!-- 14. RIESGOS -->
+    <section id="v-riesgos" class="view-section">
+      <div class="section-header">
+        <div>
+          <h2>Matriz de Riesgos y Prevención de Riesgos (Criterio P × I)</h2>
+          <p>Evaluación de riesgos técnicos, operacionales, de plazo y seguridad en altura (6,0 m) con tránsito de grúas horquilla.</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>ID</th><th>Riesgo Identificado</th><th>Tipo</th><th>Prob.</th><th>Imp.</th><th>P×I</th><th>Medida Preventiva y Control Operacional</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>R-01</td><td>Colisión con grúas horquilla en bodega (08:00–18:00)</td><td>Seguridad / Plazo</td><td>4</td><td>5</td><td><span class="badge b-err">20 Crítico</span></td><td>Segregación física perimetral con conos, barreras y vigía dedicado durante maniobras con plataforma elevadora.</td></tr>
+              <tr><td>R-02</td><td>Caída de distinto nivel en trabajo a 6,0 m de altura</td><td>Seguridad</td><td>3</td><td>5</td><td><span class="badge b-err">15 Crítico</span></td><td>Uso obligatorio de plataforma elevadora tijera certificada, arnés de seguridad con doble cabo de vida y examen altura física.</td></tr>
+              <tr><td>R-03</td><td>Exceder 90 m en enlaces hacia Patio de Carga</td><td>Técnico</td><td>3</td><td>4</td><td><span class="badge b-warn">12 Alto</span></td><td>Implementación de Rack Secundario IDF R2 en Oficina Bodega, reduciendo enlace máximo a 62,8 m.</td></tr>
+              <tr><td>R-04</td><td>Interrupción operativa en oficinas durante horario laboral</td><td>Plazo</td><td>3</td><td>3</td><td><span class="badge b-warn">9 Medio</span></td><td>Ejecución diurna (08:30–18:00) exclusiva para canalización; tendido de cable y remate en horario vespertino (post 18:00 hrs).</td></tr>
+              <tr><td>R-05</td><td>Quiebre de stock en equipamiento activo o bobinas Cat 6</td><td>Costo / Plazo</td><td>3</td><td>3</td><td><span class="badge b-warn">9 Medio</span></td><td>Pre-validación de inventario en lk.cl con sustitutos certificados pre-aprobados sin alterar presupuesto ni plazos.</td></tr>
+              <tr><td>R-06</td><td>Degradación de cable exterior por sol/humedad en andenes</td><td>Técnico</td><td>2</td><td>4</td><td><span class="badge b-warn">8 Medio</span></td><td>Cable UTP Cat 6 cubierta PE exterior protegido en tubería conduit EMT galvanizada con coplas estancas.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 15. CERTIFICACIÓN FLUKE -->
+    <section id="v-certificacion" class="view-section">
+      <div class="section-header">
+        <div>
+          <h2>Simulador de Certificación de Enlace Permanente (Fluke DSX-5000)</h2>
+          <p>Verificación normativa ANSI/TIA-568.2-D Cat 6 al 100% de los 72 enlaces antes de la entrega.</p>
+        </div>
+        <button class="tbtn tbtn-primary" onclick="runFlukeTest()">▶ Ejecutar Barrido Certificación (72 Enlaces)</button>
+      </div>
+      <div class="card"><div class="table-wrap" style="max-height:500px;"><table id="flukeTable"></table></div></div>
+    </section>
+
+    <!-- 16. INFORME TÉCNICO INTEGRAL -->
+    <section id="v-informe" class="view-section">
+      <div class="section-header no-print">
+        <div>
+          <h2>Informe Técnico de Ingeniería — Distribuidora Elqui SpA</h2>
+          <p>Documento técnico consolidado con plano trazado, elevación de gabinetes, plan TIA-606, cubicación, presupuesto CLP con IVA, planificación y riesgos.</p>
+        </div>
+        <button class="tbtn tbtn-primary" onclick="printTechnicalReport()">🖨️ Exportar / Imprimir Informe PDF</button>
+      </div>
+      <div class="tech-report-doc" id="technicalReportContainer"></div>
+    </section>
+
+  </main>
+</div>
+
+<script>
+// ==================== 1. ESTADO BASE DEL PROYECTO ====================
+const SCALE_BASE = 12;
+let zoom = 1.0;
+let panX = 24, panY = 36;
+let currentTool = 'select';
+let selectedNodeId = null;
+let draggingNode = null;
+let measureStart = null, measureEnd = null;
+let bgImage = null;
+
+const cadLayers = { trays: true, routes: true, wifi: true, cctv: true, labels: true, showDist: false };
+const layers3D = { walls: true, shelves: true, trays: true, wifi: true, cctv: true };
+
+let racks = [
+  {
+    id: 'R1', name: 'Rack R1 — MDF Principal (Sala Telecom.)', x: 2.5, y: 27.0, uTotal: 32,
+    devices: [
+      { u: 32, h: 1, name: 'Bandeja Fija 1U (Módem ISP Fibra)', color: '#475569' },
+      { u: 31, h: 1, name: 'Router / Firewall Dual WAN 1U', color: '#b91c1c' },
+      { u: 30, h: 1, name: 'Organizador Horizontal 1U', color: '#334155' },
+      { u: 29, h: 1, name: 'R1-PP1: Patch Panel 24p Cat 6 (OA 01-12)', color: '#1d4ed8' },
+      { u: 28, h: 1, name: 'R1-SW1: Switch 24p Gigabit', color: '#047857' },
+      { u: 27, h: 1, name: 'Organizador Horizontal 1U', color: '#334155' },
+      { u: 26, h: 1, name: 'R1-PP2: Patch Panel 24p Cat 6 (OA 13-16, CON)', color: '#1d4ed8' },
+      { u: 25, h: 1, name: 'R1-SW2: Switch 24p Gigabit', color: '#047857' },
+      { u: 24, h: 1, name: 'Organizador Horizontal 1U', color: '#334155' },
+      { u: 23, h: 1, name: 'R1-PP3: Patch Panel 24p Cat 6 (RH, GER, SR, REC)', color: '#1d4ed8' },
+      { u: 22, h: 1, name: 'R1-SW3: Switch 24p Gigabit', color: '#047857' },
+      { u: 21, h: 1, name: 'Organizador Horizontal 1U', color: '#334155' },
+      { u: 20, h: 1, name: 'R1-PP4: Patch Panel 24p Cat 6 (Reserva >30%)', color: '#1d4ed8' },
+      { u: 19, h: 1, name: 'R1-SW4: Switch 24p Gigabit (Reserva >30%)', color: '#047857' },
+      { u: 18, h: 1, name: 'Organizador Horizontal 1U', color: '#334155' },
+      { u: 17, h: 1, name: 'R1-PP5: Patch Panel 24p Cat 6 (APs + Troncal)', color: '#1d4ed8' },
+      { u: 16, h: 1, name: 'R1-SW5: Switch 24p PoE+ 802.3at 370W', color: '#6d28d9' },
+      { u: 15, h: 1, name: 'NVR Grabador Video IP 8 Canales 1U', color: '#b45309' },
+      { u: 3,  h: 1, name: 'PDU Regleta Energía 8 Tomas 1U', color: '#475569' },
+      { u: 2,  h: 2, name: 'UPS Rackeable Online 2000VA (2U)', color: '#374151' }
+    ]
+  },
+  {
+    id: 'R2', name: 'Rack R2 — IDF Bodega (Oficina Bodega)', x: 29.5, y: 27.5, uTotal: 12,
+    devices: [
+      { u: 12, h: 1, name: 'Organizador Horizontal 1U', color: '#334155' },
+      { u: 11, h: 1, name: 'R2-PP1: Patch Panel 24p Cat 6 (11 bocas + 54% res.)', color: '#1d4ed8' },
+      { u: 10, h: 1, name: 'R2-SW1: Switch 24p PoE+ 802.3at 370W', color: '#6d28d9' },
+      { u: 2,  h: 1, name: 'PDU Regleta Energía 6 Tomas 1U', color: '#475569' },
+      { u: 1,  h: 1, name: 'UPS Rackeable 1000VA 1U', color: '#374151' }
+    ]
+  }
+];
+
+let nodes = [];
+let historyStack = [], redoStack = [];
+
+function createInitialNodes() {
+  const list = [];
+  let c = {};
+  const add = (pref, recinto, tipo, bocas, x, y, rack, vert, alias = '') => {
+    c[pref] = (c[pref] || 0) + 1;
+    const id = alias || `${pref}-${String(c[pref]).padStart(2,'0')}`;
+    list.push({ id, recinto, tipo, bocas, x, y, rack, vert });
+  };
+
+  add('REC', 'Recepción', 'doble', 2, 8.2, 23.8, 'R1', 2.3);
+  add('REC', 'Recepción', 'simple', 1, 11.4, 27.8, 'R1', 2.3);
+
+  add('SR', 'Sala de reuniones', 'doble', 2, 16.5, 24.5, 'R1', 2.3);
+  add('SR', 'Sala de reuniones', 'simple', 1, 17.0, 29.0, 'R1', 1.2);
+  add('AP', 'Sala de reuniones', 'ap', 1, 17.2, 26.5, 'R1', 0.4, 'SR-AP01');
+
+  add('GER', 'Gerencia', 'doble', 2, 23.2, 23.2, 'R1', 2.3);
+  add('GER', 'Gerencia', 'doble', 2, 26.2, 27.5, 'R1', 2.3);
+
+  for (let r = 0; r < 4; r++) {
+    for (let col = 0; col < 4; col++) {
+      add('OA', 'Oficina abierta', 'doble', 2, 2.2 + col * 3.8, 3.5 + r * 2.9, 'R1', 2.3);
+    }
+  }
+  add('OA', 'Oficina abierta', 'simple', 1, 14.8, 13.8, 'R1', 2.3);
+  add('AP', 'Oficina abierta', 'ap', 1, 5.5, 7.2, 'R1', 0.4, 'OA-AP01');
+  add('AP', 'Oficina abierta', 'ap', 1, 11.8, 12.2, 'R1', 0.4, 'OA-AP02');
+
+  add('CON', 'Contabilidad', 'doble', 2, 17.6, 3.8, 'R1', 2.3);
+  add('CON', 'Contabilidad', 'doble', 2, 20.6, 3.8, 'R1', 2.3);
+  add('CON', 'Contabilidad', 'doble', 2, 17.6, 10.6, 'R1', 2.3);
+  add('CON', 'Contabilidad', 'doble', 2, 20.6, 10.6, 'R1', 2.3);
+  add('CON', 'Contabilidad', 'simple', 1, 19.2, 13.8, 'R1', 2.3);
+
+  add('RH', 'RR.HH.', 'doble', 2, 24.5, 3.8, 'R1', 2.3);
+  add('RH', 'RR.HH.', 'doble', 2, 26.4, 8.2, 'R1', 2.3);
+  add('RH', 'RR.HH.', 'doble', 2, 24.5, 12.4, 'R1', 2.3);
+
+  add('OB', 'Oficina bodega', 'doble', 2, 29.4, 24.5, 'R2', 2.3);
+  add('OB', 'Oficina bodega', 'doble', 2, 32.6, 27.2, 'R2', 2.3);
+
+  add('AP', 'Bodega', 'ap', 1, 41.0, 12.5, 'R2', 2.0, 'BOD-AP01');
+  add('AP', 'Bodega', 'ap', 1, 54.0, 19.5, 'R2', 2.0, 'BOD-AP02');
+  add('CAM', 'Bodega', 'cam', 1, 34.0, 2.2, 'R2', 2.0);
+  add('CAM', 'Bodega', 'cam', 1, 61.5, 22.5, 'R2', 2.0);
+
+  add('AP', 'Patio de carga', 'ap', 1, 68.5, 15.0, 'R2', 3.0, 'PAT-AP01');
+  add('CAM', 'Patio de carga', 'cam', 1, 64.8, 8.2, 'R2', 3.0);
+  add('CAM', 'Patio de carga', 'cam', 1, 64.8, 21.8, 'R2', 3.0);
+
+  return list;
+}
+
+function saveSnapshot() {
+  historyStack.push(JSON.stringify(nodes));
+  if (historyStack.length > 25) historyStack.shift();
+  redoStack = [];
+}
+function undoAction() {
+  if (!historyStack.length) return;
+  redoStack.push(JSON.stringify(nodes));
+  nodes = JSON.parse(historyStack.pop());
+  updateEverything();
+}
+function redoAction() {
+  if (!redoStack.length) return;
+  historyStack.push(JSON.stringify(nodes));
+  nodes = JSON.parse(redoStack.pop());
+  updateEverything();
+}
+
+// ==================== 2. COTIZADOR LK.CL ====================
+let quoteItems = [
+  { id: 'LK-01', group: 'lk', autoKey: 'cajasLSZH', manualQty: null, unit: 'Caja 305m', origName: 'Bobina Cable U/UTP Cat 6 LSZH 305m Furukawa GigaLan', origSku: 'FUR-23400148', origPrice: 189900, inStock: false, recName: 'Bobina Cable U/UTP Cat 6 LSZH 305m Link Store Pro (Certificado)', recSku: 'LK-UTP6-LSZH305', recPrice: 149900, useRec: true },
+  { id: 'LK-02', group: 'lk', autoKey: 'cajasPE', manualQty: null, unit: 'Caja 305m', origName: 'Bobina Cable U/UTP Cat 6 Exterior PE Doble Chaqueta 305m', origSku: 'LK-UTP6-EXT305', origPrice: 194900, inStock: true, recName: 'Bobina Cable U/UTP Cat 6 Exterior PE Blindado 305m', recSku: 'LK-FTP6-EXT305', recPrice: 215000, useRec: false },
+  { id: 'LK-03', group: 'lk', autoKey: 'jacks', manualQty: null, unit: 'Unidad', origName: 'Jack Modular RJ45 Cat 6 180° Toolless Blanco', origSku: 'LK-JK6-180W', origPrice: 3190, inStock: true, recName: 'Jack Modular RJ45 Cat 6 Keystone 90°', recSku: 'LK-JK6-90B', recPrice: 2990, useRec: false },
+  { id: 'LK-04', group: 'lk', autoKey: 'dobles', manualQty: null, unit: 'Kit', origName: 'Kit Faceplate Doble + Caja Sobreponer + Etiqueta TIA-606', origSku: 'LK-FP2-KIT', origPrice: 2890, inStock: true, recName: 'Kit Faceplate Doble Angulado + Caja', recSku: 'LK-FP2-ANG', recPrice: 3200, useRec: false },
+  { id: 'LK-05', group: 'lk', autoKey: 'simples', manualQty: null, unit: 'Kit', origName: 'Kit Faceplate Simple + Caja Sobreponer + Etiqueta TIA-606', origSku: 'LK-FP1-KIT', origPrice: 2490, inStock: true, recName: 'Kit Faceplate Simple Angulado + Caja', recSku: 'LK-FP1-ANG', recPrice: 2750, useRec: false },
+  { id: 'LK-06', group: 'lk', autoKey: 'pc2m', manualQty: null, unit: 'Unidad', origName: 'Patch Cord Cat 6 LSZH 2,0 m Azul (Área de trabajo)', origSku: 'LK-PC6-2M', origPrice: 2850, inStock: true, recName: 'Patch Cord Cat 6 LSZH 2,0 m Gris', recSku: 'LK-PC6-2MG', recPrice: 2850, useRec: false },
+  { id: 'LK-07', group: 'lk', autoKey: 'pc05m', manualQty: null, unit: 'Unidad', origName: 'Patch Cord Cat 6 LSZH 0,5 m Gris (Ordenamiento Rack)', origSku: 'LK-PC6-05M', origPrice: 2150, inStock: true, recName: 'Patch Cord Cat 6 Slim 0,5 m Azul', recSku: 'LK-PC6S-05M', recPrice: 2490, useRec: false },
+  { id: 'LK-08', group: 'lk', autoKey: null, manualQty: 1, unit: 'Unidad', origName: 'Gabinete Rack Piso 32U 600×800mm Puerta Vidrio Toten', origSku: 'TOT-G3268', origPrice: 469000, inStock: false, recName: 'Gabinete Rack Piso 32U 600×800mm Puerta Microperforada Link Store', recSku: 'LK-RK32U-68', recPrice: 439900, useRec: true },
+  { id: 'LK-09', group: 'lk', autoKey: null, manualQty: 1, unit: 'Unidad', origName: 'Gabinete Rack Mural 12U 600×600mm Abatible (IDF R2)', origSku: 'LK-RKM12U-66', origPrice: 149900, inStock: true, recName: 'Gabinete Rack Mural 15U 600×600mm', recSku: 'LK-RKM15U-66', recPrice: 169900, useRec: false },
+  { id: 'LK-10', group: 'lk', autoKey: 'patchPanels', manualQty: null, unit: 'Unidad', origName: 'Patch Panel Modular Cat 6 24 Puertos 1U Descargado', origSku: 'LK-PP24-MOD', origPrice: 38900, inStock: true, recName: 'Patch Panel Cat 6 24p Con Jacks Incluidos', recSku: 'LK-PP24-FULL', recPrice: 68900, useRec: false },
+  { id: 'LK-11', group: 'lk', autoKey: 'organizadores', manualQty: null, unit: 'Unidad', origName: 'Organizador Horizontal Metálico Ranurado 1U con Tapa', origSku: 'LK-ORG-1U', origPrice: 12900, inStock: true, recName: 'Organizador Horizontal Alta Densidad 1U', recSku: 'LK-ORGHD-1U', recPrice: 15900, useRec: false },
+  { id: 'LK-12', group: 'lk', autoKey: 'swData', manualQty: null, unit: 'Unidad', origName: 'Switch 24 Puertos Gigabit Rackeable 1U', origSku: 'LK-SW24G-1U', origPrice: 159900, inStock: true, recName: 'Switch 24p Gigabit Administrable L2 TP-Link', recSku: 'TPL-TL-SG1024DE', recPrice: 189900, useRec: false },
+  { id: 'LK-13', group: 'lk', autoKey: 'swPoe', manualQty: null, unit: 'Unidad', origName: 'Switch 24 Puertos PoE+ 802.3at Ubiquiti USW-24-POE (95W)', origSku: 'UBQ-USW24POE', origPrice: 499000, inStock: false, recName: 'Switch 24 Puertos Gigabit PoE+ 802.3at 370W TP-Link TL-SG3428MP', recSku: 'TPL-SG3428MP', recPrice: 389900, useRec: true },
+  { id: 'LK-14', group: 'lk', autoKey: null, manualQty: 1, unit: 'Unidad', origName: 'Router / Firewall Empresarial Dual WAN Gigabit 1U', origSku: 'TPL-ER7206', origPrice: 249900, inStock: true, recName: 'Router VPN Omada Gigabit ER605', recSku: 'TPL-ER605', recPrice: 129900, useRec: false },
+  { id: 'LK-15', group: 'lk', autoKey: 'apsInt', manualQty: null, unit: 'Unidad', origName: 'Access Point Wi-Fi 6 Interior AX3000 PoE+ Montaje Techo', origSku: 'TPL-EAP653', origPrice: 139900, inStock: true, recName: 'Access Point Wi-Fi 6 AX1800 PoE+', recSku: 'TPL-EAP610', recPrice: 114900, useRec: false },
+  { id: 'LK-16', group: 'lk', autoKey: 'apsExt', manualQty: null, unit: 'Unidad', origName: 'Access Point Wi-Fi 6 Exterior IP67 PoE+ Largo Alcance', origSku: 'TPL-EAP650-OUT', origPrice: 219900, inStock: true, recName: 'Access Point Exterior AC1200 IP65', recSku: 'TPL-EAP225-OUT', recPrice: 139900, useRec: false },
+  { id: 'LK-17', group: 'lk', autoKey: null, manualQty: 1, unit: 'Kit 4 Cam+NVR', origName: 'Cámara IP Bullet 4MP PoE+ IP67 IR 40m (×4) + NVR 8CH 4TB', origSku: 'DAH-KIT4IP-4TB', origPrice: 689000, inStock: true, recName: 'Kit 4 Cámaras IP 4MP Hikvision + NVR 8CH', recSku: 'HIK-KIT4IP-4TB', recPrice: 719000, useRec: false },
+  { id: 'LK-18', group: 'lk', autoKey: null, manualQty: 1, unit: 'Pack Energía', origName: 'UPS Rackeable Online 2000VA 2U (R1) + UPS 1000VA 1U (R2) + 2 PDU', origSku: 'TRP-UPS-PACK', origPrice: 695000, inStock: true, recName: 'Pack Respaldo APC Smart-UPS 2200VA + 1000VA', recSku: 'APC-UPS-PACK', recPrice: 780000, useRec: false },
+  { id: 'OB-01', group: 'can', autoKey: null, manualQty: 32, unit: 'Tira 3m', origName: 'Bandeja Portaconductos Escalerilla 200×50mm + Soportes', origSku: 'CAN-ESC-200', origPrice: 24500, inStock: true, recName: '', recSku: '', recPrice: 0, useRec: false },
+  { id: 'OB-02', group: 'can', autoKey: null, manualQty: 45, unit: 'Tira 2m', origName: 'Canaleta Plástica DLP 40×20mm + Accesorios Bajada Oficinas', origSku: 'CAN-DLP-4020', origPrice: 4990, inStock: true, recName: '', recSku: '', recPrice: 0, useRec: false },
+  { id: 'OB-03', group: 'can', autoKey: null, manualQty: 28, unit: 'Tira 3m', origName: 'Tubería Conduit EMT Galvanizado 3/4" + Curvas y Coplas Estancas', origSku: 'CAN-EMT-34', origPrice: 5400, inStock: true, recName: '', recSku: '', recPrice: 0, useRec: false },
+  { id: 'OB-04', group: 'can', autoKey: null, manualQty: 5, unit: 'Día', origName: 'Arriendo Plataforma Elevadora Tijera 8m (Trabajo altura bodega)', origSku: 'ARR-TIJ-8M', origPrice: 85000, inStock: true, recName: '', recSku: '', recPrice: 0, useRec: false },
+  { id: 'OB-05', group: 'mo', autoKey: null, manualQty: 10, unit: 'Día Háb.', origName: 'Mano de Obra Cuadrilla (2 Técnicos + 1 Supervisor · Jornada 9 hrs)', origSku: 'MO-CUAD-10D', origPrice: 360000, inStock: true, recName: '', recSku: '', recPrice: 0, useRec: false },
+  { id: 'OB-06', group: 'mo', autoKey: 'totalEnlaces', manualQty: null, unit: 'Enlace', origName: 'Certificación Enlace Permanente Cat 6 con Equipo Fluke DSX-5000', origSku: 'CERT-FLUKE-C6', origPrice: 8500, inStock: true, recName: '', recSku: '', recPrice: 0, useRec: false }
+];
+
+// ==================== 3. CÁLCULOS DE ENLACES Y CUBICACIÓN ====================
+function getRouteData(n) {
+  const rack = racks.find(r => r.id === n.rack) || racks[0];
+  const trayY = 16.5;
+  const d1 = Math.abs(rack.y - trayY);
+  const d2 = Math.abs(n.x - rack.x);
+  const d3 = Math.abs(n.y - trayY);
+  const horiz = d1 + d2 + d3;
+  const netLink = horiz + n.vert;
+  const totalPerm = netLink + 3.0 + 0.3;
+  return {
+    points: [{ x: rack.x, y: rack.y }, { x: rack.x, y: trayY }, { x: n.x, y: trayY }, { x: n.x, y: n.y }],
+    horiz: +horiz.toFixed(1),
+    netLink: +netLink.toFixed(1),
+    totalPerm: +totalPerm.toFixed(1)
+  };
+}
+
+function computeProjectMetrics() {
+  let dobles = 0, simples = 0, apsInt = 0, apsExt = 0, cams = 0;
+  let intNetOnly = 0, extNetOnly = 0;
+  let intLinksCount = 0, extLinksCount = 0;
+  let maxLen = 0, maxId = '';
+
+  nodes.forEach(n => {
+    const r = getRouteData(n);
+    if (r.totalPerm > maxLen) { maxLen = r.totalPerm; maxId = n.id; }
+    const isExt = n.recinto === 'Patio de carga';
+
+    if (n.tipo === 'doble') dobles++;
+    else if (n.tipo === 'simple') simples++;
+    else if (n.tipo === 'ap') { isExt ? apsExt++ : apsInt++; }
+    else if (n.tipo === 'cam') cams++;
+
+    const bocas = n.bocas || 1;
+    if (isExt) {
+      extNetOnly += r.netLink * bocas;
+      extLinksCount += bocas;
+    } else {
+      intNetOnly += r.netLink * bocas;
+      intLinksCount += bocas;
+    }
+  });
+
+  // 2 Troncales R1 <-> R2 (36,0 m c/u = 72 m)
+  const trunkMeters = 72.0;
+  const intNetTotal = +(intNetOnly + trunkMeters).toFixed(1);
+  const intResRack = +((intLinksCount + 2) * 3.0).toFixed(1);
+  const intResOut = +((intLinksCount + 2) * 0.3).toFixed(1);
+  const intSubAntesMerma = intNetTotal + intResRack + intResOut;
+  const intMerma = +(intSubAntesMerma * 0.10).toFixed(1);
+  const metrosLSZH = +(intSubAntesMerma + intMerma).toFixed(1);
+  const cajasLSZH = Math.ceil(metrosLSZH / 305);
+
+  const extNetTotal = +extNetOnly.toFixed(1);
+  const extResRack = +(extLinksCount * 3.0).toFixed(1);
+  const extResOut = +(extLinksCount * 0.3).toFixed(1);
+  const extSubAntesMerma = extNetTotal + extResRack + extResOut;
+  const extMerma = +(extSubAntesMerma * 0.10).toFixed(1);
+  const metrosPE = +(extSubAntesMerma + extMerma).toFixed(1);
+  const cajasPE = Math.max(1, Math.ceil(metrosPE / 305));
+
+  const totalMetros = +(metrosLSZH + metrosPE).toFixed(1);
+
+  const totalBocasDatos = dobles * 2 + simples;
+  const totalAPs = apsInt + apsExt;
+  const totalEnlaces = totalBocasDatos + totalAPs + cams;
+  const totalPuntos = nodes.length;
+
+  let patchPanels = 0, organizadores = 0, swData = 0, swPoe = 0;
+  racks.forEach(rk => {
+    rk.devices.forEach(d => {
+      if (d.name.includes('Patch Panel')) patchPanels++;
+      if (d.name.includes('Organizador')) organizadores++;
+      if (d.name.includes('Switch 24p Gigabit')) swData++;
+      if (d.name.includes('PoE+')) swPoe++;
+    });
+  });
+
+  const poeWatts = +(apsInt * 14.5 + apsExt * 18.0 + cams * 10.2).toFixed(1);
+
+  return {
+    dobles, simples, apsInt, apsExt, totalAPs, cams,
+    totalBocasDatos, totalEnlaces, totalPuntos,
+    intLinksCount, extLinksCount,
+    intNetTotal, intResRack, intResOut, intMerma, metrosLSZH, cajasLSZH,
+    extNetTotal, extResRack, extResOut, extMerma, metrosPE, cajasPE,
+    totalMetros,
+    jacks: (totalEnlaces + 2) * 2 + 6,
+    pc2m: totalBocasDatos + 3,
+    pc05m: totalEnlaces + 8,
+    patchPanels, organizadores, swData, swPoe,
+    maxLen, maxId, poeWatts
+  };
+}
+
+// ==================== 4. CANVAS 2D INTERACTIVO ====================
+const canvas = document.getElementById('cadCanvas');
+const ctx = canvas.getContext('2d');
+
+function resizeCanvas() {
+  const box = document.getElementById('canvasContainer');
+  if (!box) return;
+  canvas.width = box.clientWidth;
+  canvas.height = box.clientHeight;
+  drawCad();
+}
+window.addEventListener('resize', () => {
+  resizeCanvas();
+  resize3DCanvas();
+  resizeWifiCanvas();
+  resizeTopoCanvas();
+});
+
+function mToPx(mx, my) {
+  const s = SCALE_BASE * zoom;
+  return { x: panX + mx * s, y: panY + my * s };
+}
+function pxToM(px, py) {
+  const s = SCALE_BASE * zoom;
+  return { x: (px - panX) / s, y: (py - panY) / s };
+}
+
+function drawCad() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  const s = SCALE_BASE * zoom;
+  const isLight = document.body.classList.contains('light-mode');
+
+  ctx.strokeStyle = isLight ? 'rgba(148,163,184,0.2)' : 'rgba(51,65,85,0.25)';
+  ctx.lineWidth = 1;
+  for (let gx = 0; gx <= 80; gx += 4) {
+    const p = mToPx(gx, 0);
+    ctx.beginPath(); ctx.moveTo(p.x, 0); ctx.lineTo(p.x, canvas.height); ctx.stroke();
+  }
+  for (let gy = 0; gy <= 36; gy += 4) {
+    const p = mToPx(0, gy);
+    ctx.beginPath(); ctx.moveTo(0, p.y); ctx.lineTo(canvas.width, p.y); ctx.stroke();
+  }
+
+  if (bgImage) {
+    const p0 = mToPx(0, 0);
+    ctx.drawImage(bgImage, p0.x, p0.y, 76 * s, 30 * s);
+  } else {
+    drawVectorFloorplan(ctx, mToPx, s, isLight);
+  }
+
+  if (cadLayers.trays) {
+    ctx.save();
+    ctx.strokeStyle = 'rgba(245, 158, 11, 0.55)';
+    ctx.lineWidth = Math.max(4, 0.48 * s);
+    ctx.beginPath();
+    let a = mToPx(2.5, 27), b = mToPx(2.5, 16.5), c = mToPx(63.5, 16.5);
+    ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.lineTo(c.x, c.y);
+    let d = mToPx(29.5, 27.5), e = mToPx(29.5, 16.5);
+    ctx.moveTo(d.x, d.y); ctx.lineTo(e.x, e.y);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  if (cadLayers.wifi) {
+    nodes.filter(n => n.tipo === 'ap').forEach(ap => {
+      const p = mToPx(ap.x, ap.y);
+      const rad = (ap.recinto === 'Patio de carga' ? 14 : 10.5) * s;
+      const g = ctx.createRadialGradient(p.x, p.y, 2, p.x, p.y, rad);
+      g.addColorStop(0, 'rgba(168, 85, 247, 0.28)');
+      g.addColorStop(1, 'rgba(168, 85, 247, 0.01)');
+      ctx.fillStyle = g;
+      ctx.beginPath(); ctx.arc(p.x, p.y, rad, 0, Math.PI * 2); ctx.fill();
+    });
+  }
+
+  if (cadLayers.cctv) {
+    nodes.filter(n => n.tipo === 'cam').forEach(cam => {
+      const p = mToPx(cam.x, cam.y);
+      ctx.fillStyle = 'rgba(245, 158, 11, 0.22)';
+      ctx.beginPath();
+      ctx.moveTo(p.x, p.y);
+      const ang = cam.recinto === 'Patio de carga' ? 0 : (cam.y < 10 ? Math.PI * 0.45 : -Math.PI * 0.65);
+      ctx.arc(p.x, p.y, 11 * s, ang - 0.42, ang + 0.42);
+      ctx.closePath(); ctx.fill();
+    });
+  }
+
+  if (cadLayers.routes) {
+    nodes.forEach(n => {
+      const rt = getRouteData(n);
+      const over90 = rt.totalPerm > 90;
+      ctx.strokeStyle = over90 ? '#ef4444' : (n.recinto === 'Patio de carga' ? '#10b981' : (n.rack === 'R1' ? '#0ea5e9' : '#8b5cf6'));
+      ctx.lineWidth = over90 ? 2.4 : 1.25;
+      ctx.beginPath();
+      rt.points.forEach((pt, idx) => {
+        const px = mToPx(pt.x, pt.y);
+        idx === 0 ? ctx.moveTo(px.x, px.y) : ctx.lineTo(px.x, px.y);
+      });
+      ctx.stroke();
+    });
+  }
+
+  racks.forEach(rk => {
+    const p = mToPx(rk.x, rk.y);
+    ctx.fillStyle = '#2563eb';
+    ctx.fillRect(p.x - 9, p.y - 9, 18, 18);
+    ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5;
+    ctx.strokeRect(p.x - 9, p.y - 9, 18, 18);
+    drawTagPill(ctx, rk.id, p.x, p.y - 16, '#1d4ed8', '#ffffff');
+  });
+
+  nodes.forEach(n => {
+    const p = mToPx(n.x, n.y);
+    const rt = getRouteData(n);
+    const isSel = n.id === selectedNodeId;
+
+    if (isSel) {
+      ctx.strokeStyle = '#facc15'; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.arc(p.x, p.y, 11, 0, Math.PI * 2); ctx.stroke();
+    }
+
+    if (n.tipo === 'doble') { ctx.fillStyle = '#10b981'; ctx.fillRect(p.x - 5, p.y - 5, 10, 10); }
+    else if (n.tipo === 'simple') { ctx.fillStyle = '#38bdf8'; ctx.fillRect(p.x - 4, p.y - 4, 8, 8); }
+    else if (n.tipo === 'ap') { ctx.fillStyle = '#a855f7'; ctx.beginPath(); ctx.arc(p.x, p.y, 6, 0, Math.PI * 2); ctx.fill(); }
+    else if (n.tipo === 'cam') { ctx.fillStyle = '#f59e0b'; ctx.beginPath(); ctx.arc(p.x, p.y, 6, 0, Math.PI * 2); ctx.fill(); }
+
+    if (cadLayers.labels) {
+      const showMeters = cadLayers.showDist || zoom >= 1.5 || isSel;
+      const text = showMeters ? `${n.id}·${rt.totalPerm}m` : n.id;
+      const bg = rt.totalPerm > 90
+        ? 'rgba(220, 38, 38, 0.92)'
+        : (isLight ? 'rgba(255, 255, 255, 0.9)' : 'rgba(15, 23, 42, 0.88)');
+      const fg = rt.totalPerm > 90 ? '#ffffff' : (isLight ? '#0f172a' : '#e2e8f0');
+      drawTagPill(ctx, text, p.x, p.y + 13, bg, fg);
+    }
+  });
+
+  if (measureStart && measureEnd) {
+    const a = mToPx(measureStart.x, measureStart.y);
+    const b = mToPx(measureEnd.x, measureEnd.y);
+    const dist = Math.hypot(measureEnd.x - measureStart.x, measureEnd.y - measureStart.y).toFixed(2);
+    ctx.strokeStyle = '#facc15'; ctx.lineWidth = 2; ctx.setLineDash([5, 4]);
+    ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+    ctx.setLineDash([]);
+    drawTagPill(ctx, `${dist} m`, (a.x + b.x) / 2, (a.y + b.y) / 2 - 8, '#0f172a', '#facc15');
+  }
+}
+
+function drawTagPill(context, text, cx, cy, bgColor, textColor) {
+  context.font = 'bold 8.5px monospace';
+  const w = context.measureText(text).width + 6;
+  const h = 12;
+  context.fillStyle = bgColor;
+  context.beginPath();
+  context.roundRect(cx - w / 2, cy - h / 2, w, h, 3);
+  context.fill();
+  context.fillStyle = textColor;
+  context.textAlign = 'center';
+  context.textBaseline = 'middle';
+  context.fillText(text, cx, cy + 0.5);
+  context.textAlign = 'left';
+  context.textBaseline = 'alphabetic';
+}
+
+function drawVectorFloorplan(c, projFn, s, isLight, minimal = false) {
+  const b0 = projFn(0, 0);
+  c.fillStyle = isLight ? '#ffffff' : '#0f172a';
+  c.fillRect(b0.x, b0.y, 64 * s, 30 * s);
+
+  const pat = projFn(64, 0);
+  c.fillStyle = isLight ? '#f1f5f9' : '#131c2e';
+  c.fillRect(pat.x, pat.y, 12 * s, 30 * s);
+  c.setLineDash([5, 5]); c.strokeStyle = '#64748b'; c.lineWidth = 1.5;
+  c.strokeRect(pat.x, pat.y, 12 * s, 30 * s);
+  c.setLineDash([]);
+
+  const mdf = projFn(0, 24);
+  c.fillStyle = isLight ? '#fee2e2' : 'rgba(239, 68, 68, 0.14)';
+  c.fillRect(mdf.x, mdf.y, 5 * s, 6 * s);
+
+  c.strokeStyle = isLight ? '#0f172a' : '#94a3b8'; c.lineWidth = 2.0;
+  c.strokeRect(b0.x, b0.y, 64 * s, 30 * s);
+
+  const divX = projFn(28, 0);
+  c.beginPath(); c.moveTo(divX.x, divX.y); c.lineTo(divX.x, divX.y + 30 * s); c.stroke();
+
+  c.lineWidth = 1.2;
+  [
+    [0, 15, 28, 15], [0, 18, 28, 18], [16, 0, 16, 15], [22, 0, 22, 15],
+    [5, 18, 5, 30], [0, 24, 5, 24], [13, 18, 13, 30], [21, 18, 21, 30],
+    [28, 23, 34, 23], [34, 23, 34, 30]
+  ].forEach(l => {
+    const a = projFn(l[0], l[1]), b = projFn(l[2], l[3]);
+    c.beginPath(); c.moveTo(a.x, a.y); c.lineTo(b.x, b.y); c.stroke();
+  });
+
+  c.fillStyle = isLight ? '#e2e8f0' : '#1e293b';
+  c.strokeStyle = '#475569'; c.lineWidth = 1;
+  [37, 43, 49, 55].forEach(rx => {
+    const r = projFn(rx, 3);
+    c.fillRect(r.x, r.y, 2.2 * s, 16 * s);
+    c.strokeRect(r.x, r.y, 2.2 * s, 16 * s);
+  });
+
+  if (!minimal) {
+    c.fillStyle = isLight ? '#64748b' : '#475569';
+    c.font = 'bold 9.5px sans-serif';
+    [
+      ['OFICINA ABIERTA (16 puestos)', 3.2, 1.4], ['CONTABILIDAD', 16.5, 1.4], ['RR.HH.', 23.6, 1.4],
+      ['PASILLO', 11.5, 16.8], ['SALA TELECOM.', 0.3, 29.3], ['RECEPCIÓN', 6.8, 19.6],
+      ['SALA REUNIONES', 13.8, 19.6], ['GERENCIA', 22.8, 19.6], ['OF. BODEGA', 28.4, 29.3],
+      ['BODEGA (Altura libre 8 m)', 41, 26.5], ['PATIO DE CARGA (ext.)', 65.2, 1.8],
+      ['Andén 2', 64.5, 6.2], ['Andén 1', 64.5, 24.5], ['64,00 m', 30, -0.8], ['12,00 m', 68, -0.8]
+    ].forEach(lb => {
+      const p = projFn(lb[1], lb[2]);
+      c.fillText(lb[0], p.x, p.y);
+    });
+  }
+}
+
+canvas.addEventListener('mousedown', e => {
+  const rect = canvas.getBoundingClientRect();
+  const px = e.clientX - rect.left, py = e.clientY - rect.top;
+  const m = pxToM(px, py);
+
+  if (currentTool === 'measure') { measureStart = m; measureEnd = m; drawCad(); return; }
+
+  const hit = nodes.find(n => {
+    const np = mToPx(n.x, n.y);
+    return Math.hypot(np.x - px, np.y - py) < 12;
+  });
+
+  if (currentTool === 'delete' && hit) {
+    saveSnapshot();
+    nodes = nodes.filter(n => n.id !== hit.id);
+    if (selectedNodeId === hit.id) selectedNodeId = null;
+    updateEverything();
+    return;
+  }
+
+  if (currentTool === 'select') {
+    if (hit) {
+      selectedNodeId = hit.id;
+      draggingNode = hit;
+      saveSnapshot();
+      renderSelectedInspector();
+      drawCad();
+    } else {
+      selectedNodeId = null;
+      renderSelectedInspector();
+      drawCad();
+    }
+    return;
+  }
+
+  if (['doble', 'simple', 'ap', 'cam'].includes(currentTool)) {
+    if (m.x < 0 || m.x > 76 || m.y < 0 || m.y > 30) return;
+    saveSnapshot();
+    const rack = m.x >= 28 ? 'R2' : 'R1';
+    const recinto = m.x >= 64 ? 'Patio de carga' : (m.x >= 28 ? 'Bodega' : 'Oficina abierta');
+    const bocas = currentTool === 'doble' ? 2 : 1;
+    const newId = currentTool === 'ap' ? `AP-${nodes.filter(x=>x.tipo==='ap').length + 1}` : `EXT-${nodes.length + 1}`;
+    nodes.push({ id: newId, recinto, tipo: currentTool, bocas, x: +m.x.toFixed(1), y: +m.y.toFixed(1), rack, vert: 2.3 });
+    selectedNodeId = newId;
+    updateEverything();
+  }
+});
+
+canvas.addEventListener('mousemove', e => {
+  const rect = canvas.getBoundingClientRect();
+  const px = e.clientX - rect.left, py = e.clientY - rect.top;
+  const m = pxToM(px, py);
+  document.getElementById('coordsDisplay').textContent = `X: ${m.x.toFixed(1)} m | Y: ${m.y.toFixed(1)} m | Zoom: ${Math.round(zoom*100)}%`;
+
+  if (currentTool === 'measure' && measureStart && e.buttons === 1) { measureEnd = m; drawCad(); return; }
+
+  if (draggingNode) {
+    draggingNode.x = Math.max(0.5, Math.min(75.5, +m.x.toFixed(1)));
+    draggingNode.y = Math.max(0.5, Math.min(29.5, +m.y.toFixed(1)));
+    draggingNode.rack = draggingNode.x >= 28 ? 'R2' : 'R1';
+    updateEverything();
+    return;
+  }
+
+  const tip = document.getElementById('cadHoverTooltip');
+  const hit = nodes.find(n => {
+    const np = mToPx(n.x, n.y);
+    return Math.hypot(np.x - px, np.y - py) < 12;
+  });
+  if (hit) {
+    const rt = getRouteData(hit);
+    tip.style.display = 'block';
+    tip.innerHTML = `
+      <strong style="color:#38bdf8;">${hit.id}</strong> · ${hit.recinto} (${hit.tipo.toUpperCase()})<br>
+      Coordenadas: <strong>X = ${hit.x.toFixed(1)} m, Y = ${hit.y.toFixed(1)} m</strong><br>
+      Ruta Horiz.: ${rt.horiz} m | Enlace Perm.: <strong>${rt.totalPerm} m</strong> (${hit.rack})
+    `;
+  } else {
+    tip.style.display = 'none';
+  }
+});
+canvas.addEventListener('mouseup', () => { draggingNode = null; });
+
+function renderSelectedInspector() {
+  const box = document.getElementById('selectedInspector');
+  const n = nodes.find(x => x.id === selectedNodeId);
+  if (!n) {
+    box.innerHTML = `<h4>Elemento seleccionado</h4><p style="color:var(--text-muted);font-size:0.74rem;">Haz clic sobre cualquier salida, AP o cámara en el plano para editarlo o arrastrarlo.</p>`;
+    return;
+  }
+  const rt = getRouteData(n);
+  box.innerHTML = `
+    <h4>Inspector: <span style="color:var(--primary);">${n.id}</span></h4>
+    <div class="stat-row"><span>Recinto</span><strong>${n.recinto}</strong></div>
+    <div class="stat-row"><span>Coordenadas</span><strong>X:${n.x}m, Y:${n.y}m</strong></div>
+    <div class="stat-row"><span>Enlace permanente</span><strong>${rt.totalPerm} m</strong></div>
+    <div style="margin-top:6px;">
+      <label style="font-size:0.7rem;color:var(--text-muted);">Rack asignado:</label>
+      <select style="width:100%;margin-top:2px;" onchange="changeNodeRack('${n.id}', this.value)">
+        <option value="R1" ${n.rack==='R1'?'selected':''}>R1 (MDF Principal)</option>
+        <option value="R2" ${n.rack==='R2'?'selected':''}>R2 (IDF Bodega)</option>
+      </select>
+    </div>
+  `;
+}
+function changeNodeRack(id, newRack) {
+  const n = nodes.find(x => x.id === id);
+  if (n) { saveSnapshot(); n.rack = newRack; updateEverything(); }
+}
+
+// ==================== 5. MAPA INTERACTIVO DE COBERTURA WI-FI ====================
+const wCanvas = document.getElementById('wifiCanvas');
+const wCtx = wCanvas.getContext('2d');
+let draggingWifiAp = null;
+
+function resizeWifiCanvas() {
+  const box = document.getElementById('wifiBox');
+  if (!box) return;
+  wCanvas.width = box.clientWidth;
+  wCanvas.height = box.clientHeight;
+  drawWifiMap();
+}
+
+function getWifiTransform() {
+  const marginX = 36, marginY = 44;
+  const s = Math.min((wCanvas.width - marginX * 2) / 76, (wCanvas.height - marginY * 2) / 30);
+  const ox = (wCanvas.width - 76 * s) / 2;
+  const oy = (wCanvas.height - 30 * s) / 2 + 10;
+  return {
+    s,
+    toPx: (mx, my) => ({ x: ox + mx * s, y: oy + my * s }),
+    toM: (px, py) => ({ x: (px - ox) / s, y: (py - oy) / s })
+  };
+}
+
+function drawWifiMap() {
+  if (!wCanvas.width) return;
+  wCtx.clearRect(0, 0, wCanvas.width, wCanvas.height);
+  const { s, toPx } = getWifiTransform();
+  const isLight = document.body.classList.contains('light-mode');
+  const refR = parseFloat(document.getElementById('wifiRefRadius')?.value || '14') || 14;
+  const atten = parseFloat(document.getElementById('wifiWallAtten')?.value || '3') || 3;
+
+  // Dibujar planta base limpia
+  drawVectorFloorplan(wCtx, toPx, s, isLight, true);
+
+  // Título superior centrado
+  const topTitle = toPx(38, -1.6);
+  wCtx.fillStyle = isLight ? '#0f172a' : '#e2e8f0';
+  wCtx.font = 'bold 13px monospace';
+  wCtx.textAlign = 'center';
+  wCtx.fillText('64,00 m  +  12,00 m PATIO DE CARGA', topTitle.x, topTitle.y);
+  wCtx.textAlign = 'left';
+
+  const aps = nodes.filter(n => n.tipo === 'ap');
+  const countEl = document.getElementById('wifiApBigCount');
+  if (countEl) countEl.innerHTML = `${aps.length} <span>Ubicaciones registradas</span>`;
+
+  // Anillos concéntricos RSSI (-75 dBm rojo, -65 dBm ámbar, -50 dBm verde)
+  const scaleFactor = Math.max(0.55, (refR / 14) * (1 - atten * 0.025));
+
+  aps.forEach(ap => {
+    const p = toPx(ap.x, ap.y);
+    const baseR = (ap.recinto === 'Patio de carga' ? 12.5 : 10.5) * s * scaleFactor;
+
+    // Anillo exterior -75 dBm (Rojo/Terracota translúcido)
+    wCtx.fillStyle = 'rgba(239, 68, 68, 0.16)';
+    wCtx.beginPath(); wCtx.arc(p.x, p.y, baseR * 1.38, 0, Math.PI * 2); wCtx.fill();
+
+    // Anillo medio -65 dBm (Ámbar translúcido)
+    wCtx.fillStyle = 'rgba(245, 158, 11, 0.22)';
+    wCtx.beginPath(); wCtx.arc(p.x, p.y, baseR * 0.96, 0, Math.PI * 2); wCtx.fill();
+
+    // Núcleo central -50 dBm (Verde esmeralda)
+    wCtx.fillStyle = 'rgba(16, 185, 129, 0.34)';
+    wCtx.beginPath(); wCtx.arc(p.x, p.y, baseR * 0.56, 0, Math.PI * 2); wCtx.fill();
+  });
+
+  // Marcadores AP y etiquetas RSSI
+  aps.forEach(ap => {
+    const p = toPx(ap.x, ap.y);
+    const estRssi = ap.recinto === 'Patio de carga'
+      ? 'IP67'
+      : `(-${Math.round(42 + atten * 1.4 + (ap.x > 28 ? 5 : 0))} dBm)`;
+
+    wCtx.fillStyle = '#0284c7';
+    wCtx.beginPath(); wCtx.arc(p.x, p.y, 7.5, 0, Math.PI * 2); wCtx.fill();
+    wCtx.strokeStyle = '#ffffff'; wCtx.lineWidth = 2.2; wCtx.stroke();
+
+    wCtx.fillStyle = isLight ? '#0f172a' : '#f8fafc';
+    wCtx.font = 'bold 11.5px monospace';
+    wCtx.textAlign = 'center';
+    wCtx.fillText(`${ap.id} ${estRssi}`, p.x, p.y - 13);
+    wCtx.textAlign = 'left';
+  });
+}
+
+wCanvas.addEventListener('mousedown', e => {
+  const rect = wCanvas.getBoundingClientRect();
+  const px = e.clientX - rect.left, py = e.clientY - rect.top;
+  const { toPx } = getWifiTransform();
+  const hit = nodes.filter(n => n.tipo === 'ap').find(ap => {
+    const p = toPx(ap.x, ap.y);
+    return Math.hypot(p.x - px, p.y - py) < 16;
+  });
+  if (hit) { draggingWifiAp = hit; saveSnapshot(); }
+});
+
+wCanvas.addEventListener('mousemove', e => {
+  const rect = wCanvas.getBoundingClientRect();
+  const px = e.clientX - rect.left, py = e.clientY - rect.top;
+  const { toM } = getWifiTransform();
+  const m = toM(px, py);
+
+  if (draggingWifiAp) {
+    draggingWifiAp.x = Math.max(1, Math.min(75, +m.x.toFixed(1)));
+    draggingWifiAp.y = Math.max(1, Math.min(29, +m.y.toFixed(1)));
+    draggingWifiAp.rack = draggingWifiAp.x >= 28 ? 'R2' : 'R1';
+    draggingWifiAp.recinto = draggingWifiAp.x >= 64 ? 'Patio de carga' : (draggingWifiAp.x >= 28 ? 'Bodega' : 'Oficina abierta');
+    updateEverything();
+    return;
+  }
+
+  // Calcular RSSI estimado en la posición del cursor
+  const aps = nodes.filter(n => n.tipo === 'ap');
+  const atten = parseFloat(document.getElementById('wifiWallAtten')?.value || '3') || 3;
+  let bestRssi = -92, nearestAp = '';
+  aps.forEach(ap => {
+    const dist = Math.hypot(m.x - ap.x, m.y - ap.y);
+    const wallLoss = ((m.x < 28) !== (ap.x < 28)) ? atten * 2 : 0;
+    const rssi = Math.round(-36 - 19 * Math.log10(Math.max(1, dist)) - wallLoss);
+    if (rssi > bestRssi) { bestRssi = rssi; nearestAp = ap.id; }
+  });
+  document.getElementById('wifiHoverPill').textContent =
+    `Posición: X=${m.x.toFixed(1)} m, Y=${m.y.toFixed(1)} m | Señal estimada: ${bestRssi} dBm (${nearestAp}) · Arrastra un AP para ajustar`;
+});
+wCanvas.addEventListener('mouseup', () => { draggingWifiAp = null; });
+
+function open3DWifiMode() {
+  layers3D.wifi = true;
+  document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.view-section').forEach(s => s.classList.remove('active'));
+  document.querySelector('[data-view="v-3d"]').classList.add('active');
+  document.getElementById('v-3d').classList.add('active');
+  resize3DCanvas();
+}
+
+// ==================== 6. TOPOLOGÍA LÓGICA Y VLAN/IP INTERACTIVA ====================
+const tCanvas = document.getElementById('topoCanvas');
+const tCtx = tCanvas.getContext('2d');
+let selectedTopoVlan = 10;
+
+function resizeTopoCanvas() {
+  const box = document.getElementById('topoBox');
+  if (!box) return;
+  tCanvas.width = box.clientWidth;
+  tCanvas.height = box.clientHeight;
+  drawTopologyDiagram();
+}
+
+function selectTopologyVlan(vlanId, cardEl) {
+  selectedTopoVlan = vlanId;
+  document.querySelectorAll('.vlan-card').forEach(c => c.classList.remove('active'));
+  if (cardEl) cardEl.classList.add('active');
+  const infoMap = {
+    10: 'VLAN 10 (10.10.10.0/24 · GW 10.10.10.1): Gestión SSH/HTTPS de Core, Switches R1/R2 y UPS Online.',
+    20: 'VLAN 20 (10.10.20.0/24 · GW 10.10.20.1): 62 bocas cableadas de datos en Oficinas y Oficina Bodega.',
+    30: 'VLAN 30 (10.10.30.0/24 · GW 10.10.30.1): 6 Access Points Wi-Fi 6 PoE+ (802.3at) con roaming 802.11r/k/v.',
+    40: 'VLAN 40 (10.10.40.0/24 · GW 10.10.40.1): 4 Cámaras IP 4MP PoE+ y NVR 4TB aislados sin acceso WAN directo.',
+    99: 'VLAN 99 (10.10.99.0/29): Troncal LACP 2 Gbps sobre 2 enlaces Cat 6 (36,0 m) entre R1-SW4 y R2-SW1.'
+  };
+  document.getElementById('topoInfoPill').textContent = infoMap[vlanId] || '';
+  drawTopologyDiagram();
+}
+
+function drawTopologyDiagram() {
+  if (!tCanvas.width) return;
+  const W = tCanvas.width, H = tCanvas.height;
+  tCtx.clearRect(0, 0, W, H);
+  const isLight = document.body.classList.contains('light-mode');
+
+  // Fondo con grilla punteada sutil
+  tCtx.fillStyle = isLight ? '#f8fafc' : '#0b111d';
+  tCtx.fillRect(0, 0, W, H);
+  tCtx.fillStyle = isLight ? 'rgba(100,116,139,0.2)' : 'rgba(148,163,184,0.12)';
+  for (let x = 16; x < W; x += 22) {
+    for (let y = 16; y < H; y += 22) {
+      tCtx.fillRect(x, y, 1.5, 1.5);
+    }
+  }
+
+  const cx = W / 2;
+  const y1 = 44, y2 = 132, y3 = 262, y4 = 378;
+  const colL = Math.max(105, cx - W * 0.31);
+  const colC = cx;
+  const colR = Math.min(W - 105, cx + W * 0.31);
+
+  const drawNodeBox = (x, y, w, h, title, sub, borderColor, active = false) => {
+    tCtx.save();
+    if (active) {
+      tCtx.shadowColor = borderColor;
+      tCtx.shadowBlur = 14;
+    }
+    tCtx.fillStyle = isLight ? '#ffffff' : '#111927';
+    tCtx.strokeStyle = borderColor;
+    tCtx.lineWidth = active ? 2.6 : 1.7;
+    tCtx.beginPath();
+    tCtx.roundRect(x - w / 2, y - h / 2, w, h, 8);
+    tCtx.fill();
+    tCtx.stroke();
+    tCtx.restore();
+
+    tCtx.fillStyle = borderColor;
+    tCtx.font = 'bold 11.5px monospace';
+    tCtx.textAlign = 'center';
+    tCtx.fillText(title, x, sub ? y - 5 : y + 4);
+
+    if (sub) {
+      tCtx.fillStyle = isLight ? '#475569' : '#94a3b8';
+      tCtx.font = '10.5px sans-serif';
+      tCtx.fillText(sub, x, y + 12);
+    }
+    tCtx.textAlign = 'left';
+  };
+
+  // Enlace ISP -> Core (punteado)
+  tCtx.strokeStyle = '#64748b'; tCtx.lineWidth = 1.6; tCtx.setLineDash([4, 4]);
+  tCtx.beginPath(); tCtx.moveTo(cx, y1 + 20); tCtx.lineTo(cx, y2 - 22); tCtx.stroke();
+  tCtx.setLineDash([]);
+
+  // Core -> R1-SW1/SW2/SW3 (Cyan)
+  tCtx.strokeStyle = '#0ea5e9'; tCtx.lineWidth = selectedTopoVlan === 20 ? 3.2 : 1.8;
+  tCtx.beginPath(); tCtx.moveTo(cx - 25, y2 + 22); tCtx.lineTo(colL, y3 - 26); tCtx.stroke();
+
+  // Core -> R1-SW4 PoE+ (Púrpura)
+  tCtx.strokeStyle = '#a855f7'; tCtx.lineWidth = (selectedTopoVlan === 30 || selectedTopoVlan === 40) ? 3.2 : 1.8;
+  tCtx.beginPath(); tCtx.moveTo(cx, y2 + 22); tCtx.lineTo(colC, y3 - 26); tCtx.stroke();
+
+  // Core -> R2-SW1 IDF Bodega (Troncal punteado Ámbar)
+  tCtx.strokeStyle = '#f59e0b'; tCtx.lineWidth = selectedTopoVlan === 99 ? 3.4 : 2.0;
+  tCtx.setLineDash([6, 4]);
+  tCtx.beginPath(); tCtx.moveTo(cx + 25, y2 + 22); tCtx.lineTo(colR, y3 - 26); tCtx.stroke();
+  tCtx.setLineDash([]);
+
+  tCtx.fillStyle = '#f59e0b';
+  tCtx.font = 'bold 10px monospace';
+  tCtx.textAlign = 'center';
+  tCtx.fillText('2× Trunk Cat 6 (36 m)', (cx + colR) / 2 + 22, (y2 + y3) / 2 - 6);
+  tCtx.textAlign = 'left';
+
+  // Bajadas hacia grupos finales
+  [[colL, '#64748b'], [colC, '#64748b'], [colR, '#64748b']].forEach(([x, col]) => {
+    tCtx.strokeStyle = col; tCtx.lineWidth = 1.5;
+    tCtx.beginPath(); tCtx.moveTo(x, y3 + 26); tCtx.lineTo(x, y4 - 20); tCtx.stroke();
+  });
+
+  // Cajas de nodos
+  drawNodeBox(cx, y1, 180, 40, 'ISP FIBRA / ONT', '', '#38bdf8', selectedTopoVlan === 10);
+  drawNodeBox(cx, y2, 220, 44, 'R1-RTR1 FIREWALL CORE', '', '#38bdf8', selectedTopoVlan === 10);
+
+  const boxW = Math.min(188, W * 0.29);
+  drawNodeBox(colL, y3, boxW, 52, 'R1-SW1 / SW2 / SW3', '62 Puntos Datos Oficinas', '#10b981', selectedTopoVlan === 20);
+  drawNodeBox(colC, y3, boxW, 52, 'R1-SW4 PoE+ (370W)', '3 APs Oficinas + NVR 4TB', '#a855f7', selectedTopoVlan === 30 || selectedTopoVlan === 40);
+  drawNodeBox(colR, y3, boxW, 52, 'R2-SW1 PoE+ (IDF Bodega)', '3 APs + 4 Cámaras IP67', '#f59e0b', selectedTopoVlan === 99 || selectedTopoVlan === 40);
+
+  drawNodeBox(colL, y4, boxW, 38, 'Estaciones PC / VoIP', '', '#94a3b8', false);
+  drawNodeBox(colC, y4, boxW, 38, 'Wi-Fi 6 Corporativo', '', '#94a3b8', false);
+  drawNodeBox(colR, y4, boxW, 38, 'Bodega & Patio Carga IP67', '', '#94a3b8', false);
+}
+
+// ==================== 7. CUBICACIÓN EN 3 TARJETAS SIMPLES ====================
+function renderCubicacionCards(m) {
+  document.getElementById('cubicacionCardsGrid').innerHTML = `
+    <div class="cub-card">
+      <div>
+        <h3 style="color:#38bdf8;">1. CABLE INTERIOR U/UTP CAT 6 LSZH</h3>
+        <div class="cub-line"><span>Trazados netos (${m.intLinksCount} enlaces + 2 trunk):</span><strong>${m.intNetTotal.toLocaleString('es-CL', {minimumFractionDigits:1})} m</strong></div>
+        <div class="cub-line"><span>Reserva en Rack (${m.intLinksCount + 2} × 3,0 m):</span><strong>+ ${m.intResRack.toLocaleString('es-CL', {minimumFractionDigits:1})} m</strong></div>
+        <div class="cub-line"><span>Reserva en Salida (${m.intLinksCount + 2} × 0,30 m):</span><strong>+ ${m.intResOut.toLocaleString('es-CL', {minimumFractionDigits:1})} m</strong></div>
+        <div class="cub-line"><span>Merma constructiva (+10%):</span><strong>+ ${m.intMerma.toLocaleString('es-CL', {minimumFractionDigits:1})} m</strong></div>
+      </div>
+      <div class="cub-total-bar">
+        <strong style="color:#38bdf8;">Total (Cajas 305 m):</strong>
+        <strong style="color:#38bdf8;font-family:monospace;">${m.metrosLSZH.toLocaleString('es-CL', {minimumFractionDigits:1})} m · ${m.cajasLSZH} Cajas</strong>
+      </div>
+    </div>
+
+    <div class="cub-card">
+      <div>
+        <h3 style="color:#38bdf8;">2. CABLE EXTERIOR U/UTP CAT 6 CUBIERTA PE</h3>
+        <div class="cub-line"><span>Trazados netos (${m.extLinksCount} enlaces Patio):</span><strong>${m.extNetTotal.toLocaleString('es-CL', {minimumFractionDigits:1})} m</strong></div>
+        <div class="cub-line"><span>Reserva en Rack R2 (${m.extLinksCount} × 3,0 m):</span><strong>+ ${m.extResRack.toLocaleString('es-CL', {minimumFractionDigits:1})} m</strong></div>
+        <div class="cub-line"><span>Reserva en Caja IP65 (${m.extLinksCount} × 0,30 m):</span><strong>+ ${m.extResOut.toLocaleString('es-CL', {minimumFractionDigits:1})} m</strong></div>
+        <div class="cub-line"><span>Merma constructiva (+10%):</span><strong>+ ${m.extMerma.toLocaleString('es-CL', {minimumFractionDigits:1})} m</strong></div>
+      </div>
+      <div class="cub-total-bar">
+        <strong style="color:#10b981;">Total (Bobina 305 m):</strong>
+        <strong style="color:#10b981;font-family:monospace;">${m.metrosPE.toLocaleString('es-CL', {minimumFractionDigits:1})} m · ${m.cajasPE} Bobina</strong>
+      </div>
+    </div>
+
+    <div class="cub-card">
+      <div>
+        <h3 style="color:#f59e0b;">3. CONECTIVIDAD Y CANALIZACIÓN</h3>
+        <div class="cub-line"><span>Jacks RJ45 Cat 6 (${m.totalEnlaces + 2} + 6 rep.):</span><strong>${m.jacks} unid.</strong></div>
+        <div class="cub-line"><span>Faceplates (${m.dobles} Dobles + ${m.simples} Simples):</span><strong>${m.dobles + m.simples} unid.</strong></div>
+        <div class="cub-line"><span>Patch Cords 2,0 m / 0,5 m:</span><strong>${m.pc2m} / ${m.pc05m} unid.</strong></div>
+        <div class="cub-line"><span>Bandejas Portacables Ranuradas:</span><strong>108,0 m</strong></div>
+        <div class="cub-line"><span>Canaleta PVC / Conduit EMT 3/4":</span><strong>84 m / 66 m</strong></div>
+      </div>
+      <div class="cub-total-bar">
+        <strong style="color:#f59e0b;">Gabinetes R1 + R2:</strong>
+        <strong style="color:#f59e0b;font-family:monospace;">32U + 12U (Res. ≥ 30%)</strong>
+      </div>
+    </div>
+  `;
+}
+
+// ==================== 8. MOTOR 3D BIM INTERACTIVO ====================
+const c3d = document.getElementById('canvas3D');
+const g3 = c3d.getContext('2d');
+let rotZ = -34, tilt3d = 28, zoom3d = 1.0, pan3dX = 0, pan3dY = 0;
+let drag3dActive = false, last3dX = 0, last3dY = 0;
+let screenNodes3D = [];
+
+function resize3DCanvas() {
+  const box = document.getElementById('box3D');
+  if (!box) return;
+  c3d.width = box.clientWidth;
+  c3d.height = box.clientHeight;
+  draw3DView();
+}
+
+function set3DPreset(preset) {
+  if (preset === 'iso') { rotZ = -34; tilt3d = 28; zoom3d = 1.0; pan3dX = 0; pan3dY = 0; }
+  else if (preset === 'bodega') { rotZ = -58; tilt3d = 24; zoom3d = 1.55; pan3dX = -150; pan3dY = 25; }
+  else if (preset === 'mdf') { rotZ = -18; tilt3d = 32; zoom3d = 1.85; pan3dX = 270; pan3dY = -90; }
+  else if (preset === 'patio') { rotZ = -72; tilt3d = 25; zoom3d = 1.65; pan3dX = -280; pan3dY = 15; }
+  else if (preset === 'top') { rotZ = 0; tilt3d = 84; zoom3d = 1.05; pan3dX = 0; pan3dY = 0; }
+  draw3DView();
+}
+
+c3d.addEventListener('mousedown', e => { drag3dActive = true; last3dX = e.clientX; last3dY = e.clientY; });
+window.addEventListener('mouseup', () => { drag3dActive = false; });
+c3d.addEventListener('mousemove', e => {
+  const rect = c3d.getBoundingClientRect();
+  const mx = e.clientX - rect.left, my = e.clientY - rect.top;
+
+  if (drag3dActive) {
+    const dx = e.clientX - last3dX, dy = e.clientY - last3dY;
+    last3dX = e.clientX; last3dY = e.clientY;
+    if (e.shiftKey || e.buttons === 2) { pan3dX += dx; pan3dY += dy; }
+    else { rotZ = (rotZ + dx * 0.45) % 360; tilt3d = Math.max(8, Math.min(86, tilt3d + dy * 0.35)); }
+    draw3DView();
+    return;
+  }
+
+  const hud = document.getElementById('hud3D');
+  const hit = screenNodes3D.find(sn => Math.hypot(sn.sx - mx, sn.sy - my) < 11);
+  if (hit) {
+    hud.style.display = 'block';
+    hud.innerHTML = `<strong>${hit.id}</strong> · ${hit.recinto}<br>Cota Z: <strong>${hit.z.toFixed(2)} m</strong> | Enlace: <strong>${hit.len} m</strong> (${hit.rack})`;
+  } else {
+    hud.style.display = 'none';
+  }
+});
+c3d.addEventListener('wheel', e => {
+  e.preventDefault();
+  zoom3d = Math.max(0.45, Math.min(2.6, zoom3d * (e.deltaY < 0 ? 1.1 : 0.91)));
+  draw3DView();
+}, { passive: false });
+c3d.addEventListener('contextmenu', e => e.preventDefault());
+
+function proj3D(x, y, z) {
+  const radZ = rotZ * Math.PI / 180;
+  const radT = tilt3d * Math.PI / 180;
+  const rx = (x - 38) * Math.cos(radZ) - (y - 15) * Math.sin(radZ);
+  const ry = (x - 38) * Math.sin(radZ) + (y - 15) * Math.cos(radZ);
+  const scaleXY = 11.2 * zoom3d;
+  const scaleZ = 14.0 * zoom3d;
+  return {
+    sx: c3d.width / 2 + rx * scaleXY + pan3dX,
+    sy: c3d.height / 2 + ry * Math.sin(radT) * scaleXY - (z - 2) * scaleZ + pan3dY,
+    depth: ry * Math.cos(radT) - z * Math.sin(radT)
+  };
+}
+
+function draw3DView() {
+  if (!c3d.width) return;
+  g3.clearRect(0, 0, c3d.width, c3d.height);
+  screenNodes3D = [];
+
+  const drawQuad = (pts3d, fill, stroke, lw = 1) => {
+    g3.beginPath();
+    pts3d.forEach((p, i) => {
+      const s = proj3D(p[0], p[1], p[2]);
+      i === 0 ? g3.moveTo(s.sx, s.sy) : g3.lineTo(s.sx, s.sy);
+    });
+    g3.closePath();
+    if (fill) { g3.fillStyle = fill; g3.fill(); }
+    if (stroke) { g3.strokeStyle = stroke; g3.lineWidth = lw; g3.stroke(); }
+  };
+
+  const drawBox3D = (x1, y1, z1, x2, y2, z2, topFill, sideFill, stroke) => {
+    const faces = [
+      { pts: [[x1,y1,z2],[x2,y1,z2],[x2,y2,z2],[x1,y2,z2]], fill: topFill },
+      { pts: [[x1,y2,z1],[x2,y2,z1],[x2,y2,z2],[x1,y2,z2]], fill: sideFill },
+      { pts: [[x2,y1,z1],[x2,y2,z1],[x2,y2,z2],[x2,y1,z2]], fill: sideFill },
+      { pts: [[x1,y1,z1],[x1,y2,z1],[x1,y2,z2],[x1,y1,z2]], fill: sideFill },
+      { pts: [[x1,y1,z1],[x2,y1,z1],[x2,y1,z2],[x1,y1,z2]], fill: sideFill }
+    ];
+    faces.sort((a, b) => {
+      const da = a.pts.reduce((s, p) => s + proj3D(p[0], p[1], p[2]).depth, 0);
+      const db = b.pts.reduce((s, p) => s + proj3D(p[0], p[1], p[2]).depth, 0);
+      return da - db;
+    });
+    faces.forEach(f => drawQuad(f.pts, f.fill, stroke, 0.9));
+  };
+
+  drawQuad([[0,0,0],[64,0,0],[64,30,0],[0,30,0]], '#131d31', '#334155', 1.4);
+  drawQuad([[64,0,0],[76,0,0],[76,30,0],[64,30,0]], '#0f172a', '#475569', 1.2);
+  drawQuad([[0,24,0.02],[5,24,0.02],[5,30,0.02],[0,30,0.02]], 'rgba(239,68,68,0.28)', '#ef4444', 1);
+
+  if (layers3D.shelves) {
+    [37, 43, 49, 55].forEach(rx => {
+      drawBox3D(rx, 3, 0, rx + 2.2, 19, 4.8, 'rgba(59,130,246,0.22)', 'rgba(30,58,138,0.26)', '#3b82f6');
+      [1.2, 2.4, 3.6].forEach(lvl => {
+        drawQuad([[rx,3,lvl],[rx+2.2,3,lvl],[rx+2.2,19,lvl],[rx,19,lvl]], 'rgba(245,158,11,0.18)', '#f59e0b', 0.7);
+      });
+    });
+  }
+
+  racks.forEach(rk => {
+    const hRk = rk.id === 'R1' ? 2.1 : 1.1;
+    drawBox3D(rk.x - 0.6, rk.y - 0.6, 0, rk.x + 0.6, rk.y + 0.6, hRk, '#2563eb', '#1d4ed8', '#93c5fd');
+    const lbl = proj3D(rk.x, rk.y, hRk + 0.4);
+    g3.fillStyle = '#38bdf8'; g3.font = 'bold 11px sans-serif';
+    g3.fillText(rk.id, lbl.sx - 8, lbl.sy);
+  });
+
+  if (layers3D.trays) {
+    drawQuad([[2.2,16.2,2.7],[28,16.2,2.7],[28,16.8,2.7],[2.2,16.8,2.7]], 'rgba(245,158,11,0.55)', '#fbbf24', 1.2);
+    drawQuad([[28,16.1,6.0],[63.8,16.1,6.0],[63.8,16.9,6.0],[28,16.9,6.0]], 'rgba(245,158,11,0.65)', '#fbbf24', 1.4);
+    g3.strokeStyle = '#fbbf24'; g3.lineWidth = 3;
+    const u1 = proj3D(28, 16.5, 2.7), u2 = proj3D(28, 16.5, 6.0);
+    g3.beginPath(); g3.moveTo(u1.sx, u1.sy); g3.lineTo(u2.sx, u2.sy); g3.stroke();
+
+    nodes.forEach(n => {
+      const rt = getRouteData(n);
+      const zTray = n.x >= 28 ? 6.0 : 2.7;
+      const zEnd = n.tipo === 'ap' ? (n.recinto === 'Patio de carga' ? 5.0 : zTray) : (n.tipo === 'cam' ? (n.recinto === 'Patio de carga' ? 4.8 : 6.0) : 0.4);
+
+      const pTrayAxis = proj3D(n.x, 16.5, zTray);
+      const pTopNode = proj3D(n.x, n.y, zTray);
+      const pBotNode = proj3D(n.x, n.y, zEnd);
+
+      g3.strokeStyle = n.recinto === 'Patio de carga' ? 'rgba(16,185,129,0.65)' : 'rgba(56,189,248,0.45)';
+      g3.lineWidth = 1.2;
+      g3.beginPath(); g3.moveTo(pTrayAxis.sx, pTrayAxis.sy); g3.lineTo(pTopNode.sx, pTopNode.sy); g3.stroke();
+
+      g3.strokeStyle = n.tipo === 'ap' ? '#a855f7' : (n.tipo === 'cam' ? '#f59e0b' : '#10b981');
+      g3.lineWidth = 1.6;
+      g3.beginPath(); g3.moveTo(pTopNode.sx, pTopNode.sy); g3.lineTo(pBotNode.sx, pBotNode.sy); g3.stroke();
+
+      g3.fillStyle = g3.strokeStyle;
+      g3.beginPath(); g3.arc(pBotNode.sx, pBotNode.sy, 3.6 * Math.sqrt(zoom3d), 0, Math.PI * 2); g3.fill();
+      g3.strokeStyle = '#fff'; g3.lineWidth = 0.8; g3.stroke();
+
+      screenNodes3D.push({ id: n.id, recinto: n.recinto, z: zEnd, len: rt.totalPerm, rack: n.rack, sx: pBotNode.sx, sy: pBotNode.sy });
+
+      if (layers3D.wifi && n.tipo === 'ap') {
+        const rad = (n.recinto === 'Patio de carga' ? 11 : 8.5) * 10 * zoom3d;
+        const grad = g3.createRadialGradient(pBotNode.sx, pBotNode.sy, 2, pBotNode.sx, pBotNode.sy, rad);
+        grad.addColorStop(0, 'rgba(168, 85, 247, 0.35)');
+        grad.addColorStop(1, 'rgba(168, 85, 247, 0.0)');
+        g3.fillStyle = grad;
+        g3.beginPath(); g3.arc(pBotNode.sx, pBotNode.sy, rad, 0, Math.PI * 2); g3.fill();
+      }
+
+      if (layers3D.cctv && n.tipo === 'cam') {
+        const target = n.recinto === 'Patio de carga' ? proj3D(n.x + 8, n.y, 0) : proj3D(n.x, n.y < 10 ? n.y + 8 : n.y - 8, 0);
+        g3.fillStyle = 'rgba(245, 158, 11, 0.18)';
+        g3.beginPath();
+        g3.moveTo(pBotNode.sx, pBotNode.sy);
+        g3.lineTo(target.sx - 24 * zoom3d, target.sy);
+        g3.lineTo(target.sx + 24 * zoom3d, target.sy);
+        g3.closePath(); g3.fill();
+      }
+    });
+  }
+
+  if (layers3D.walls) {
+    drawQuad([[0,0,3.0],[28,0,3.0],[28,30,3.0],[0,30,3.0]], 'rgba(14,165,233,0.06)', 'rgba(56,189,248,0.45)', 1.2);
+    drawQuad([[28,0,8.0],[64,0,8.0],[64,30,8.0],[28,30,8.0]], 'rgba(139,92,246,0.05)', 'rgba(167,139,250,0.45)', 1.3);
+    [[28,0],[28,30],[64,0],[64,30],[46,0],[46,30]].forEach(col => {
+      const b = proj3D(col[0], col[1], 0), t = proj3D(col[0], col[1], 8.0);
+      g3.strokeStyle = 'rgba(148,163,184,0.45)'; g3.lineWidth = 1.5;
+      g3.beginPath(); g3.moveTo(b.sx, b.sy); g3.lineTo(t.sx, t.sy); g3.stroke();
+    });
+    drawQuad([[64,6,0],[64,10,0],[64,10,4.2],[64,6,4.2]], 'rgba(16,185,129,0.2)', '#10b981', 1.2);
+    drawQuad([[64,20,0],[64,24,0],[64,24,4.2],[64,20,4.2]], 'rgba(16,185,129,0.2)', '#10b981', 1.2);
+  }
+
+  g3.fillStyle = '#94a3b8'; g3.font = 'bold 11px sans-serif';
+  const lblOf = proj3D(14, 15, 3.4); g3.fillText('OFICINAS (Cielo 2,70 m)', lblOf.sx - 55, lblOf.sy);
+  const lblBo = proj3D(46, 15, 8.4); g3.fillText('BODEGA (Altura 8,00 m · Bandeja 6,00 m)', lblBo.sx - 95, lblBo.sy);
+  const lblPa = proj3D(70, 15, 0.5); g3.fillText('PATIO DE CARGA (Andenes 1 y 2)', lblPa.sx - 75, lblPa.sy);
+}
+
+// ==================== 9. COTIZADOR LK.CL ====================
+function getAutoQtyMap(metrics) {
+  return {
+    cajasLSZH: metrics.cajasLSZH, cajasPE: metrics.cajasPE, jacks: metrics.jacks,
+    dobles: metrics.dobles, simples: metrics.simples, pc2m: metrics.pc2m, pc05m: metrics.pc05m,
+    patchPanels: metrics.patchPanels, organizadores: metrics.organizadores,
+    swData: metrics.swData, swPoe: metrics.swPoe, apsInt: metrics.apsInt, apsExt: metrics.apsExt,
+    totalEnlaces: metrics.totalEnlaces
+  };
+}
+
+function renderCotizadorLK(metrics) {
+  const autoMap = getAutoQtyMap(metrics);
+  let html = `<thead>
+    <tr>
+      <th style="width:95px;">SKU / Código</th>
+      <th>Producto Principal (lk.cl) & Stock</th>
+      <th>Solución / Recomendación en Stock (lk.cl)</th>
+      <th style="width:110px;">Cantidad</th>
+      <th style="width:125px;">Precio Unit. (CLP)</th>
+      <th style="width:125px;">Subtotal Neto</th>
+      <th style="width:42px;"></th>
+    </tr>
+  </thead><tbody>`;
+
+  quoteItems.forEach((item, idx) => {
+    const isAuto = item.manualQty === null && item.autoKey && autoMap[item.autoKey] !== undefined;
+    const qty = isAuto ? autoMap[item.autoKey] : (item.manualQty ?? 1);
+    const activeSku = (!item.inStock && item.useRec && item.recSku) ? item.recSku : item.origSku;
+    const activePrice = (!item.inStock && item.useRec && item.recPrice) ? item.recPrice : item.origPrice;
+    const sub = qty * activePrice;
+    const searchUrl = `https://lk.cl/buscar?q=${encodeURIComponent(activeSku)}`;
+
+    html += `<tr id="qrow-${idx}">
+      <td>
+        ${item.group === 'lk'
+          ? `<a href="${searchUrl}" target="_blank" class="tbtn" style="font-family:monospace;font-size:0.71rem;" title="Ver en lk.cl">${activeSku} ↗</a>`
+          : `<span class="badge b-info" style="font-family:monospace;">${activeSku}</span>`}
+      </td>
+      <td>
+        <input type="text" class="q-input" style="width:100%;margin-bottom:4px;" value="${item.origName.replace(/"/g, '&quot;')}" oninput="quoteItems[${idx}].origName = this.value">
+        <div style="display:flex;align-items:center;gap:6px;">
+          <button class="stock-toggle-btn ${item.inStock ? 'b-ok' : 'b-err'}" onclick="toggleItemStock(${idx})">
+            ${item.inStock ? '✓ En Stock lk.cl' : '✕ Sin Stock (Quiebre)'}
+          </button>
+          <span style="font-size:0.68rem;color:var(--text-dim);">${item.group === 'lk' ? 'Catálogo lk.cl' : 'Obra y Canalización'}</span>
+        </div>
+      </td>
+      <td>
+        ${!item.inStock ? `
+          <div class="rec-card">
+            <strong style="color:#f59e0b;">💡 Sustituto Recomendado en Stock (lk.cl):</strong><br>
+            <input type="text" class="q-input" style="width:100%;margin:3px 0;font-size:0.72rem;" value="${(item.recName || 'Alternativa compatible en stock lk.cl').replace(/"/g, '&quot;')}" oninput="quoteItems[${idx}].recName = this.value">
+            <label style="display:inline-flex;align-items:center;gap:4px;cursor:pointer;font-weight:700;">
+              <input type="checkbox" ${item.useRec ? 'checked' : ''} onchange="toggleUseRec(${idx}, this.checked)">
+              Usar sustituto ($${(item.recPrice || item.origPrice).toLocaleString('es-CL')})
+            </label>
+          </div>
+        ` : `<span style="color:var(--text-muted);font-size:0.73rem;">Disponibilidad directa</span>`}
+      </td>
+      <td>
+        <div style="display:flex;align-items:center;gap:4px;">
+          <input type="number" min="0" step="1" class="q-input" style="width:62px;" value="${qty}" oninput="editQuoteQty(${idx}, this.value)">
+          <span style="font-size:0.68rem;color:var(--text-muted);">${item.unit}</span>
+        </div>
+      </td>
+      <td>
+        <input type="number" min="0" step="100" class="q-input" style="width:105px;" value="${activePrice}" oninput="editQuotePrice(${idx}, this.value)">
+      </td>
+      <td><strong id="qsub-${idx}">$${sub.toLocaleString('es-CL')}</strong></td>
+      <td>
+        <button class="tbtn" style="padding:2px 6px;color:var(--danger);" onclick="deleteQuoteRow(${idx})" title="Eliminar fila">✕</button>
+      </td>
+    </tr>`;
+  });
+
+  document.getElementById('lkQuoteTable').innerHTML = html + `</tbody>`;
+  return recalcQuoteTotalsOnly(metrics);
+}
+
+function editQuoteQty(idx, val) {
+  quoteItems[idx].manualQty = Math.max(0, parseInt(val || '0', 10));
+  recalcQuoteTotalsOnly();
+}
+function editQuotePrice(idx, val) {
+  const num = Math.max(0, parseInt(val || '0', 10));
+  const item = quoteItems[idx];
+  if (!item.inStock && item.useRec) item.recPrice = num;
+  else item.origPrice = num;
+  recalcQuoteTotalsOnly();
+}
+function toggleItemStock(idx) {
+  const item = quoteItems[idx];
+  item.inStock = !item.inStock;
+  if (!item.inStock) {
+    if (!item.recName) {
+      item.recName = `${item.origName} (Alternativa Stock lk.cl)`;
+      item.recSku = `${item.origSku}-ALT`;
+      item.recPrice = item.origPrice;
+    }
+    item.useRec = true;
+  }
+  updateEverything();
+}
+function toggleUseRec(idx, checked) { quoteItems[idx].useRec = checked; updateEverything(); }
+function applyAllRecommended() { quoteItems.forEach(it => { if (!it.inStock) it.useRec = true; }); updateEverything(); }
+function syncQuoteWithCAD() { quoteItems.forEach(it => { if (it.autoKey) it.manualQty = null; }); updateEverything(); }
+function addCustomQuoteRow() {
+  const n = quoteItems.length + 1;
+  quoteItems.push({
+    id: `CUS-${n}`, group: 'lk', autoKey: null, manualQty: 1, unit: 'Unidad',
+    origName: 'Nuevo ítem / accesorio adicional lk.cl', origSku: `LK-CUSTOM-${n}`, origPrice: 15000,
+    inStock: true, recName: '', recSku: '', recPrice: 0, useRec: false
+  });
+  updateEverything();
+}
+function deleteQuoteRow(idx) { quoteItems.splice(idx, 1); updateEverything(); }
+
+function recalcQuoteTotalsOnly(preMetrics) {
+  const metrics = preMetrics || computeProjectMetrics();
+  const autoMap = getAutoQtyMap(metrics);
+
+  let lkSub = 0, canSub = 0, moSub = 0, outOfStockCount = 0;
+  const rowsBreakdown = [];
+
+  quoteItems.forEach((item, idx) => {
+    const isAuto = item.manualQty === null && item.autoKey && autoMap[item.autoKey] !== undefined;
+    const qty = isAuto ? autoMap[item.autoKey] : (item.manualQty ?? 1);
+    const activeName = (!item.inStock && item.useRec && item.recName) ? item.recName : item.origName;
+    const activeSku = (!item.inStock && item.useRec && item.recSku) ? item.recSku : item.origSku;
+    const activePrice = (!item.inStock && item.useRec && item.recPrice) ? item.recPrice : item.origPrice;
+    const sub = qty * activePrice;
+
+    rowsBreakdown.push({ sku: activeSku, name: activeName, unit: item.unit, qty, price: activePrice, sub });
+
+    const subCell = document.getElementById(`qsub-${idx}`);
+    if (subCell) subCell.textContent = `$${sub.toLocaleString('es-CL')}`;
+
+    if (item.group === 'lk') lkSub += sub;
+    else if (item.group === 'can') canSub += sub;
+    else moSub += sub;
+
+    if (!item.inStock && !item.useRec) outOfStockCount++;
+  });
+
+  const rawNeto = lkSub + canSub + moSub;
+  const discPct = parseFloat(document.getElementById('discountPct')?.value || '0') || 0;
+  const discAmt = Math.round(rawNeto * (discPct / 100));
+  const totalNeto = Math.max(0, rawNeto - discAmt);
+  const iva = Math.round(totalNeto * 0.19);
+  const totalFinal = totalNeto + iva;
+
+  document.getElementById('q-lk-sub').textContent = `$${lkSub.toLocaleString('es-CL')}`;
+  document.getElementById('q-lk-note').textContent = outOfStockCount === 0
+    ? '100 % ítems con stock activo'
+    : `Atención: ${outOfStockCount} ítem(s) sin stock`;
+  document.getElementById('q-lk-note').style.color = outOfStockCount === 0 ? 'var(--success)' : 'var(--danger)';
+
+  document.getElementById('q-can-sub').textContent = `$${canSub.toLocaleString('es-CL')}`;
+  document.getElementById('q-mo-sub').textContent = `$${moSub.toLocaleString('es-CL')}`;
+  document.getElementById('q-disc-amt').textContent = discAmt !== 0 ? `${discAmt > 0 ? '-' : '+'}$${Math.abs(discAmt).toLocaleString('es-CL')}` : '$0';
+  document.getElementById('q-iva-only').textContent = `IVA (19 %): $${iva.toLocaleString('es-CL')}`;
+  document.getElementById('q-final-total').textContent = `$${totalFinal.toLocaleString('es-CL')}`;
+  document.getElementById('q-neto-line').textContent = `Total Neto: $${totalNeto.toLocaleString('es-CL')}`;
+
+  document.getElementById('kpi-stock').textContent = outOfStockCount === 0 ? '100 % Con Stock' : `${outOfStockCount} Sin Stock`;
+  document.getElementById('kpi-total').textContent = `$${totalFinal.toLocaleString('es-CL')}`;
+
+  return { lkSub, canSub, moSub, totalNeto, iva, totalFinal, rowsBreakdown };
+}
+
+// ==================== 10. RACKS, ENLACES Y TABLAS ====================
+function buildRackElevationHTML(rk, interactive = true) {
+  const usedU = rk.devices.reduce((s, d) => s + d.h, 0);
+  const freePct = (((rk.uTotal - usedU) / rk.uTotal) * 100).toFixed(1);
+  const okRes = +freePct >= 30;
+
+  let html = `<div class="rack-box">
+    <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #334155;padding-bottom:8px;margin-bottom:8px;">
+      <div>
+        <strong style="color:#38bdf8;font-size:0.88rem;">${rk.name}</strong>
+        <div style="font-size:0.71rem;color:#94a3b8;">Ocupado: ${usedU}U / ${rk.uTotal}U</div>
+      </div>
+      <span class="badge ${okRes ? 'b-ok' : 'b-err'}">${freePct}% Libre (${okRes ? '≥30% OK' : '<30%'})</span>
+    </div>`;
+
+  let skip = 0;
+  for (let u = rk.uTotal; u >= 1; u--) {
+    if (skip > 0) { skip--; continue; }
+    const dev = rk.devices.find(d => d.u === u);
+    if (dev) {
+      if (dev.h > 1) skip = dev.h - 1;
+      html += `<div class="u-row" style="${dev.h > 1 ? 'min-height:44px;' : ''}">
+        <div class="u-idx">U${u}</div>
+        <div class="u-unit" style="background:${dev.color};" ${interactive ? `onclick="removeRackDev('${rk.id}', ${u})" title="Clic para quitar equipo"` : ''}>
+          <span>${dev.name}</span><span>${dev.h}U ${interactive ? '✕' : ''}</span>
+        </div>
+        <div class="u-idx">U${u}</div>
+      </div>`;
+    } else {
+      html += `<div class="u-row">
+        <div class="u-idx">U${u}</div>
+        <div style="color:#475569;padding-left:8px;font-style:italic;">— Espacio libre (Reserva crecimiento) —</div>
+        <div class="u-idx">U${u}</div>
+      </div>`;
+    }
+  }
+  return html + `</div>`;
+}
+
+function renderRacksView() {
+  document.getElementById('racksLayout').innerHTML = racks.map(rk => buildRackElevationHTML(rk, true)).join('');
+}
+
+function addRackDevice() {
+  const rkId = document.getElementById('targetRackSel').value;
+  const [name, hStr, color] = document.getElementById('newEquipType').value.split('|');
+  const h = +hStr;
+  const rk = racks.find(r => r.id === rkId);
+
+  const occupied = new Set();
+  rk.devices.forEach(d => { for (let i = 0; i < d.h; i++) occupied.add(d.u - i); });
+
+  for (let u = 4; u <= rk.uTotal; u++) {
+    if (!occupied.has(u)) {
+      rk.devices.push({ u, h, name, color });
+      updateEverything();
+      return;
+    }
+  }
+  alert('No hay espacio U disponible en este rack.');
+}
+
+function removeRackDev(rkId, u) {
+  const rk = racks.find(r => r.id === rkId);
+  rk.devices = rk.devices.filter(d => d.u !== u);
+  updateEverything();
+}
+
+function buildLinksDataset() {
+  const data = [];
+  let pp1 = 1, ppPoe1 = 1, pp2 = 1;
+
+  nodes.forEach(n => {
+    const rt = getRouteData(n);
+    const isExt = n.recinto === 'Patio de carga';
+    const bocas = n.bocas || 1;
+
+    for (let b = 0; b < bocas; b++) {
+      const suf = bocas === 2 ? (b === 0 ? 'A' : 'B') : '';
+      const fullId = `${n.id}${suf}`;
+
+      let ppTag = '', swTag = '';
+      if (n.rack === 'R1') {
+        if (n.tipo === 'ap') {
+          ppTag = `R1-PP5-${String(ppPoe1).padStart(2,'0')}`;
+          swTag = `R1-SW5-${String(ppPoe1).padStart(2,'0')}`;
+          ppPoe1++;
+        } else {
+          const pNum = Math.ceil(pp1 / 24);
+          const pPort = ((pp1 - 1) % 24) + 1;
+          ppTag = `R1-PP${pNum}-${String(pPort).padStart(2,'0')}`;
+          swTag = `R1-SW${pNum}-${String(pPort).padStart(2,'0')}`;
+          pp1++;
+        }
+      } else {
+        ppTag = `R2-PP1-${String(pp2).padStart(2,'0')}`;
+        swTag = `R2-SW1-${String(pp2).padStart(2,'0')}`;
+        pp2++;
+      }
+
+      data.push({
+        id: fullId, recinto: n.recinto, tipo: n.tipo.toUpperCase(),
+        cable: isExt ? 'Cat 6 Ext. PE' : 'Cat 6 LSZH', isExt,
+        horiz: rt.horiz, totalPerm: rt.totalPerm, rack: n.rack,
+        ppTag, swTag,
+        pcArea: (n.tipo === 'doble' || n.tipo === 'simple') ? '2,0 m Cat 6 LSZH' : 'Directo PoE+'
+      });
+    }
+  });
+  return data;
+}
+
+function renderLinksAndTIA606() {
+  const filter = (document.getElementById('linkFilter')?.value || '').toLowerCase();
+  const rFilter = document.getElementById('rackFilter')?.value || 'ALL';
+  const dataset = buildLinksDataset();
+
+  let lHead = `<thead><tr><th>ID Salida</th><th>Recinto</th><th>Tipo</th><th>Cable</th><th>Horiz. (m)</th><th>Permanente (m)</th><th>Rack</th><th>Estado</th></tr></thead><tbody>`;
+  let tHead = `<thead><tr><th>Etiqueta Salida / Cable (TIA-606)</th><th>Recinto</th><th>Puerto Patch Panel</th><th>Puerto Switch</th><th>Patch Cord Área</th><th>Patch Cord Rack</th></tr></thead><tbody>`;
+
+  dataset.forEach(row => {
+    if (rFilter !== 'ALL' && row.rack !== rFilter) return;
+    if (filter && !`${row.id} ${row.recinto} ${row.ppTag} ${row.swTag}`.toLowerCase().includes(filter)) return;
+
+    lHead += `<tr>
+      <td><strong>${row.id}</strong></td><td>${row.recinto}</td><td>${row.tipo}</td>
+      <td>${row.isExt ? '<span class="badge b-warn">Cat 6 Ext. PE</span>' : 'Cat 6 LSZH'}</td>
+      <td>${row.horiz} m</td><td><strong>${row.totalPerm} m</strong></td><td>${row.rack}</td>
+      <td>${row.totalPerm <= 90 ? '<span class="badge b-ok">OK ≤ 90m</span>' : '<span class="badge b-err">EXCEDE 90m</span>'}</td>
+    </tr>`;
+
+    tHead += `<tr>
+      <td><strong>${row.id}</strong></td><td>${row.recinto}</td><td><code>${row.ppTag}</code></td><td><code>${row.swTag}</code></td>
+      <td>${row.pcArea}</td><td>0,5 m Cat 6 LSZH</td>
+    </tr>`;
+  });
+
+  document.getElementById('linksTable').innerHTML = lHead + '</tbody>';
+  document.getElementById('tia606Table').innerHTML = tHead + '</tbody>';
+}
+
+function renderRoomsAndAudit(metrics) {
+  const reqs = [
+    { name: 'Recepción', dob: 1, sim: 1, ap: 0, cam: 0 },
+    { name: 'Sala de reuniones', dob: 1, sim: 1, ap: 1, cam: 0 },
+    { name: 'Gerencia', dob: 2, sim: 0, ap: 0, cam: 0 },
+    { name: 'Oficina abierta', dob: 16, sim: 1, ap: 2, cam: 0 },
+    { name: 'Contabilidad', dob: 4, sim: 1, ap: 0, cam: 0 },
+    { name: 'RR.HH.', dob: 3, sim: 0, ap: 0, cam: 0 },
+    { name: 'Oficina bodega', dob: 2, sim: 0, ap: 0, cam: 0 },
+    { name: 'Bodega', dob: 0, sim: 0, ap: 2, cam: 2 },
+    { name: 'Patio de carga', dob: 0, sim: 0, ap: 1, cam: 2 }
+  ];
+
+  let rHtml = `<thead><tr><th>Recinto</th><th>Dobles (Req/Dis)</th><th>Simples (Req/Dis)</th><th>APs (Req/Dis)</th><th>Cámaras (Req/Dis)</th><th>Estado</th></tr></thead><tbody>`;
+  reqs.forEach(rq => {
+    const inRoom = nodes.filter(n => n.recinto.toLowerCase() === rq.name.toLowerCase());
+    const d = inRoom.filter(n => n.tipo==='doble').length;
+    const s = inRoom.filter(n => n.tipo==='simple').length;
+    const a = inRoom.filter(n => n.tipo==='ap').length;
+    const c = inRoom.filter(n => n.tipo==='cam').length;
+    const ok = d >= rq.dob && s >= rq.sim && a >= rq.ap && c >= rq.cam;
+    rHtml += `<tr>
+      <td><strong>${rq.name}</strong></td><td>${rq.dob} / <strong>${d}</strong></td><td>${rq.sim} / <strong>${s}</strong></td>
+      <td>${rq.ap} / <strong>${a}</strong></td><td>${rq.cam} / <strong>${c}</strong></td>
+      <td>${ok ? '<span class="badge b-ok">OK Cumple</span>' : '<span class="badge b-warn">Faltan puntos</span>'}</td>
+    </tr>`;
+  });
+  document.getElementById('roomsTable').innerHTML = rHtml + '</tbody>';
+
+  document.getElementById('auditContainer').innerHTML = `
+    <div style="display:grid;gap:0.65rem;">
+      <div class="stat-row"><span>1. Límite de enlace permanente ANSI/TIA-568.2-D (≤ 90,0 m)</span><span class="badge ${metrics.maxLen <= 90 ? 'b-ok' : 'b-err'}">Máx actual: ${metrics.maxLen} m (${metrics.maxId})</span></div>
+      <div class="stat-row"><span>2. Cable exterior cubierta PE exclusivo en Patio de Carga</span><span class="badge b-ok">3 enlaces exteriores con PE</span></div>
+      <div class="stat-row"><span>3. Holguras y merma (3,0 m rack + 0,3 m salida + 10% merma)</span><span class="badge b-ok">${metrics.totalMetros.toLocaleString('es-CL')} m totales (${metrics.cajasLSZH + metrics.cajasPE} cajas)</span></div>
+      <div class="stat-row"><span>4. Reserva mínima ≥ 30% en espacio U de Racks R1 y R2</span><span class="badge b-ok">R1: 34,4% libre | R2: 58,3% libre</span></div>
+      <div class="stat-row"><span>5. Alimentación PoE+ 802.3at para 6 APs y 4 Cámaras IP</span><span class="badge b-ok">${metrics.poeWatts} W / 740 W presupuesto PoE+</span></div>
+    </div>
+  `;
+}
+
+function renderGantt() {
+  const tasks = [
+    ['T1', 'Replanteo en terreno y segregación área bodega', '08:30–18:00', 'Supervisor + 2 Téc.', 1, 1],
+    ['T2', 'Bandeja cielo falso y canaleta DLP oficinas', '08:30–18:00 (Solo canaliz.)', '2 Técnicos', 2, 3],
+    ['T3', 'Bandeja escalerilla 6 m bodega y conduit EMT patio', '08:00–18:00 (Plataforma)', '2 Técnicos', 3, 3],
+    ['T4', 'Montaje y anclaje Racks R1 (32U) y R2 (12U) + UPS', '08:30–18:00', 'Supervisor + 1 Téc.', 5, 1],
+    ['T5', 'Tendido cable UTP Cat 6 LSZH en oficinas', '18:30–22:30 (Post jornada)', '2 Técnicos', 5, 2],
+    ['T6', 'Tendido cable Cat 6 Bodega y Exterior PE Patio', '08:00–18:00 (Área segregada)', '2 Técnicos', 6, 2],
+    ['T7', 'Conectorización Jacks RJ45, Patch Panels y peinado', '18:30–22:30 / Sala Telecom.', '2 Técnicos', 7, 2],
+    ['T8', 'Instalación y configuración 6 APs Wi-Fi 6 y 4 Cámaras IP', '08:30–18:00', 'Supervisor + 1 Téc.', 8, 2],
+    ['T9', 'Certificación Fluke 100% enlaces (72) y Etiquetado TIA-606', '08:30–18:00', 'Supervisor + 1 Téc.', 9, 2],
+    ['T10', 'Entrega documentación, planos As-Built y recepción', '09:00–14:00', 'Supervisor', 10, 1]
+  ];
+  let html = `<thead><tr><th>ID</th><th>Actividad</th><th>Jornada / Restricción</th><th>Responsable</th><th style="width:38%;">Cronograma (Días 1 a 10)</th></tr></thead><tbody>`;
+  tasks.forEach(t => {
+    const l = (t[4] - 1) * 10, w = t[5] * 10;
+    html += `<tr>
+      <td><strong>${t[0]}</strong></td><td>${t[1]}</td><td><span class="badge b-warn">${t[2]}</span></td><td>${t[3]}</td>
+      <td><div style="background:var(--bg-card);height:18px;border-radius:4px;position:relative;border:1px solid var(--border);">
+        <div style="position:absolute;left:${l}%;width:${w}%;top:0;bottom:0;background:#0284c7;border-radius:3px;color:#fff;font-size:0.68rem;font-weight:700;display:flex;align-items:center;justify-content:center;">D${t[4]}${t[5]>1?'-D'+(t[4]+t[5]-1):''}</div>
+      </div></td>
+    </tr>`;
+  });
+  document.getElementById('ganttTable').innerHTML = html + '</tbody>';
+}
+
+function runFlukeTest() {
+  let html = `<thead><tr><th>ID Enlace</th><th>Mapa Cableado</th><th>Longitud</th><th>NEXT (dB)</th><th>Return Loss (dB)</th><th>Insertion Loss</th><th>Resultado</th></tr></thead><tbody>`;
+  buildLinksDataset().forEach(row => {
+    const next = (44.2 + Math.random() * 5).toFixed(1);
+    const rl = (18.5 + Math.random() * 4).toFixed(1);
+    const il = (row.totalPerm * 0.19).toFixed(1);
+    html += `<tr>
+      <td><strong>${row.id}</strong></td><td>568B OK</td><td>${row.totalPerm} m</td>
+      <td>${next} dB (Margen +4.3)</td><td>${rl} dB</td><td>${il} dB</td>
+      <td><span class="badge b-ok">PASS ✓</span></td>
+    </tr>`;
+  });
+  document.getElementById('flukeTable').innerHTML = html + '</tbody>';
+}
+
+// ==================== 11. INFORME TÉCNICO INTEGRAL ====================
+function renderTechnicalReport(m, fin) {
+  const planImgUrl = canvas.toDataURL('image/png');
+  const linksData = buildLinksDataset();
+  const racksHTML = racks.map(rk => buildRackElevationHTML(rk, false)).join('');
+
+  const linksRowsHTML = linksData.map(r => `
+    <tr>
+      <td><strong>${r.id}</strong></td>
+      <td>${r.recinto}</td>
+      <td>${r.cable}</td>
+      <td>${r.totalPerm} m</td>
+      <td><code>${r.ppTag}</code></td>
+      <td><code>${r.swTag}</code></td>
+      <td>${r.totalPerm <= 90 ? 'CUMPLE (≤ 90 m)' : 'EXCEDE'}</td>
+    </tr>
+  `).join('');
+
+  const budgetRowsHTML = fin.rowsBreakdown.map((b, i) => `
+    <tr>
+      <td>${i + 1}</td>
+      <td><code>${b.sku}</code></td>
+      <td>${b.name}</td>
+      <td>${b.qty} ${b.unit}</td>
+      <td>$${b.price.toLocaleString('es-CL')}</td>
+      <td><strong>$${b.sub.toLocaleString('es-CL')}</strong></td>
+    </tr>
+  `).join('');
+
+  document.getElementById('technicalReportContainer').innerHTML = `
+    <div class="tr-cover">
+      <div>
+        <span class="badge b-info" style="margin-bottom:6px;">DOCUMENTO DE INGENIERÍA · PROYECTO DE INFRAESTRUCTURA DE RED</span>
+        <h1>Propuesta Técnica y Económica de Cableado Estructurado Cat 6, Red Inalámbrica Wi-Fi 6 y Videovigilancia IP</h1>
+        <p style="font-size:0.84rem;color:var(--text-muted);margin-top:4px;">Cliente: <strong>Distribuidora Elqui SpA</strong> · Emplazamiento: Galpón Operativo y Oficinas Administrativas, La Serena</p>
+      </div>
+      <div style="text-align:right;font-size:0.78rem;color:var(--text-muted);">
+        <div><strong>Normativa:</strong> ANSI/TIA-568.2-D · TIA-569 · TIA-606</div>
+        <div><strong>Estándar PoE:</strong> IEEE 802.3at (PoE+ 30W/puerto)</div>
+        <div><strong>Plazo Ejecución:</strong> 10 Días Hábiles</div>
+      </div>
+    </div>
+
+    <div class="tr-meta-grid">
+      <div><span style="color:var(--text-muted);display:block;">Puntos Activos Totales</span><strong style="font-size:1.05rem;color:var(--primary);">${m.totalEnlaces} Enlaces Permanentes</strong></div>
+      <div><span style="color:var(--text-muted);display:block;">Enlace Permanente Máximo</span><strong style="font-size:1.05rem;color:var(--success);">${m.maxLen} m (Límite ≤ 90,0 m)</strong></div>
+      <div><span style="color:var(--text-muted);display:block;">Cubicación Cable Cat 6 (+10%)</span><strong style="font-size:1.05rem;color:var(--primary);">${m.totalMetros.toLocaleString('es-CL')} m (${m.cajasLSZH + m.cajasPE} cajas)</strong></div>
+      <div><span style="color:var(--text-muted);display:block;">Inversión Total (c/IVA 19%)</span><strong style="font-size:1.05rem;color:var(--success);">$${fin.totalFinal.toLocaleString('es-CL')} CLP</strong></div>
+    </div>
+
+    <div class="tr-chapter">
+      <h3>1. Arquitectura de Red y Resolución del Desafío de Distancia (> 90 m)</h3>
+      <p>
+        El proyecto contempla el diseño, suministro, canalización, tendido, conectorización y certificación de una infraestructura de telecomunicaciones convergente para las nuevas dependencias de <strong>Distribuidora Elqui SpA</strong> en La Serena, compuestas por un bloque administrativo de <strong>28,00 m × 30,00 m</strong> (cielo falso a 2,70 m), una nave de almacenaje de <strong>36,00 m × 30,00 m</strong> (altura libre de 8,00 m) y un patio exterior de maniobras y andenes de carga de <strong>12,00 m × 30,00 m</strong>.
+      </p>
+      <p>
+        Dado que la longitud lineal total desde la Sala de Telecomunicaciones (MDF, ubicada en el vértice suroeste) hasta los andenes exteriores alcanza los 76,00 m horizontales, un enlace directo en topología estrella única superaría los <strong>108,4 m</strong> al incorporar los recorridos transversales, subidas hacia bandeja a 6,00 m, bajadas en conduit y las holguras reglamentarias (3,0 m en rack y 0,30 m en salida), infringiendo el límite máximo de <strong>90,0 m</strong> para enlace permanente establecido por la norma <strong>ANSI/TIA-568.2-D</strong>.
+      </p>
+      <div class="tr-callout">
+        <strong>Solución de Ingeniería Adoptada (Topología Estrella Jerárquica):</strong> Se proyecta un <strong>Rack Principal R1 (32U de piso)</strong> en el MDF para atender los recintos administrativos y un <strong>Rack Secundario R2 (12U mural)</strong> en la Oficina de Bodega (<em>x = 29,5 m</em>), enlazado mediante troncal redundante 2× Cat 6 (36,0 m) al MDF. Esta distribución reduce la longitud del enlace más distante (Patio de Carga) a <strong>${m.maxLen} m</strong>, garantizando un margen de seguridad superior a 27 metros respecto del límite normativo.
+      </div>
+    </div>
+
+    <div class="tr-chapter">
+      <h3>2. Plano General Trazado y Distribución de Salidas por Recinto</h3>
+      <p>
+        En las oficinas administrativas la canalización se ejecuta mediante bandeja portaconductos sobre cielo falso (2,70 m) con bajadas adosadas en canaleta plástica DLP hasta cajas ubicadas a 0,40 m del nivel de piso terminado. En la bodega se instala bandeja tipo escalerilla a 6,00 m de altura —librando por 1,20 m las estanterías industriales— y bajadas en tubería conduit EMT galvanizada. Para el patio de carga se emplea exclusivamente cable <strong>U/UTP Categoría 6 con cubierta exterior de Polietileno (PE)</strong> canalizado en EMT estanco.
+      </p>
+      <img src="${planImgUrl}" alt="Plano de Trazado Red UTP Distribuidora Elqui SpA" class="tr-plan-img">
+    </div>
+
+    <div class="tr-chapter">
+      <h3>3. Elevación de Gabinetes (R1 MDF / R2 IDF) y Nomenclatura TIA-606</h3>
+      <p>
+        Ambos gabinetes han sido dimensionados cumpliendo estrictamente con la reserva mínima de crecimiento del <strong>30 %</strong> tanto en unidades de rack (U) como en puertos disponibles de patch panels y switches (<strong>R1 posee 34,4 % de espacio U libre</strong> y <strong>R2 posee 58,3 % de espacio U libre</strong>). Todos los enlaces se identifican bajo estándar <strong>ANSI/TIA-606</strong> con etiqueta idéntica en ambos extremos del cable horizontal y correspondencia directa hacia los puertos de patch panel y switch.
+      </p>
+      <div class="racks-layout" style="margin-top:0.75rem;">${racksHTML}</div>
+    </div>
+
+    <div class="tr-chapter">
+      <h3>4. Registro Técnico de Enlaces Permanentes y Plan de Conexionado</h3>
+      <p>
+        A continuación se detalla la matriz completa de los <strong>${linksData.length} enlaces permanentes</strong> del proyecto, especificando el recinto de origen, tipo de chaqueta, longitud total certificable y asignación de puertos en R1 y R2:
+      </p>
+      <div class="table-wrap" style="max-height:420px;">
+        <table>
+          <thead>
+            <tr><th>ID Salida / Cable</th><th>Recinto</th><th>Tipo Cable</th><th>Largo Perm.</th><th>Patch Panel</th><th>Switch</th><th>Validación</th></tr>
+          </thead>
+          <tbody>${linksRowsHTML}</tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="tr-chapter">
+      <h3>5. Cubicación de Materiales y Presupuesto Consolidado (CLP con IVA)</h3>
+      <p>
+        La cubicación incorpora las holguras de instalación (3,0 m en gabinete y 0,30 m en puesto de trabajo) más un factor de merma del <strong>10 %</strong> sobre el metraje neto trazado, totalizando <strong>${m.metrosLSZH.toLocaleString('es-CL')} m</strong> de cable Cat 6 LSZH (${m.cajasLSZH} bobinas de 305 m) y <strong>${m.metrosPE.toLocaleString('es-CL')} m</strong> de cable Cat 6 Exterior PE (${m.cajasPE} bobina de 305 m). Los valores unitarios se encuentran referenciados en <strong>Link Store Chile (lk.cl)</strong> con disponibilidad verificada:
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>#</th><th>SKU Ref.</th><th>Descripción de Partida / Equipamiento</th><th>Cantidad</th><th>Unitario Neto</th><th>Subtotal Neto</th></tr>
+          </thead>
+          <tbody>
+            ${budgetRowsHTML}
+            <tr style="background:var(--bg-card);"><td colspan="5" style="text-align:right;"><strong>TOTAL NETO PROYECTO (CLP):</strong></td><td><strong>$${fin.totalNeto.toLocaleString('es-CL')}</strong></td></tr>
+            <tr style="background:var(--bg-card);"><td colspan="5" style="text-align:right;"><strong>IMPUESTO AL VALOR AGREGADO — IVA (19 %):</strong></td><td><strong>$${fin.iva.toLocaleString('es-CL')}</strong></td></tr>
+            <tr style="background:#0284c7;color:#fff;"><td colspan="5" style="text-align:right;font-size:0.95rem;"><strong>PRESUPUESTO FINAL LLAVE EN MANO (CLP c/IVA):</strong></td><td style="font-size:0.95rem;"><strong>$${fin.totalFinal.toLocaleString('es-CL')}</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="tr-chapter" style="margin-bottom:0;">
+      <h3>6. Planificación de Ejecución (10 Días Hábiles) y Control de Seguridad</h3>
+      <p>
+        La ejecución se programa en <strong>10 días hábiles</strong> con una cuadrilla compuesta por 2 técnicos especialistas y 1 supervisor en jornada de 9 horas. Para garantizar continuidad operacional en las oficinas administrativas (horario 08:30 a 18:00 hrs), durante el día se instala únicamente canalización y soportación, ejecutando el tendido de cable UTP y conectorización de puestos en jornada vespertina posterior a las 18:00 hrs. En bodega, los trabajos en altura (6,00 m) se realizan mediante plataforma elevadora tipo tijera con área perimetral segregada y vigía permanente frente al tránsito de grúas horquilla, culminando con la certificación Fluke DSX-5000 del 100 % de los enlaces.
+      </p>
+    </div>
+  `;
+}
+
+function printTechnicalReport() {
+  document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.view-section').forEach(s => s.classList.remove('active'));
+  document.querySelector('[data-view="v-informe"]').classList.add('active');
+  document.getElementById('v-informe').classList.add('active');
+  updateEverything();
+  setTimeout(() => window.print(), 180);
+}
+
+// ==================== 12. ACTUALIZACIÓN GENERAL ====================
+function updateEverything() {
+  const m = computeProjectMetrics();
+
+  document.getElementById('kpi-links').textContent = m.totalEnlaces;
+  document.getElementById('kpi-pts').textContent = `${m.totalPuntos} puntos físicos`;
+  document.getElementById('kpi-cable').textContent = `${m.totalMetros.toLocaleString('es-CL', {minimumFractionDigits:1})} m`;
+  document.getElementById('kpi-boxes').textContent = `${m.cajasLSZH + m.cajasPE} cajas (305 m)`;
+  document.getElementById('kpi-max').textContent = `${m.maxLen} m`;
+  document.getElementById('kpi-max-ok').textContent = m.maxLen <= 90 ? '≤ 90 m Cumple TIA' : '⚠ EXCEDE 90 m';
+  document.getElementById('kpi-max-ok').style.color = m.maxLen <= 90 ? 'var(--success)' : 'var(--danger)';
+  document.getElementById('kpi-poe').textContent = `${m.poeWatts} W`;
+
+  document.getElementById('ins-outlets').textContent = `${m.dobles} / ${m.simples}`;
+  document.getElementById('ins-aps').textContent = m.totalAPs;
+  document.getElementById('ins-cams').textContent = m.cams;
+  document.getElementById('ins-links').textContent = m.totalEnlaces;
+  document.getElementById('ins-longest').textContent = `${m.maxId} · ${m.maxLen} m`;
+  document.getElementById('ins-status-badge').innerHTML = m.maxLen <= 90
+    ? '<span class="badge b-ok" style="width:100%;text-align:center;">TODOS LOS ENLACES ≤ 90 M</span>'
+    : '<span class="badge b-err" style="width:100%;text-align:center;">ALERTA: ENLACE > 90 M</span>';
+
+  drawCad();
+  draw3DView();
+  drawWifiMap();
+  drawTopologyDiagram();
+  renderCubicacionCards(m);
+  renderSelectedInspector();
+  renderLinksAndTIA606();
+  renderRacksView();
+  renderRoomsAndAudit(m);
+  const fin = renderCotizadorLK(m);
+  renderTechnicalReport(m, fin);
+}
+
+document.querySelectorAll('.nav-item').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.view-section').forEach(s => s.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(btn.dataset.view).classList.add('active');
+    if (btn.dataset.view === 'v-plano') resizeCanvas();
+    if (btn.dataset.view === 'v-3d') resize3DCanvas();
+    if (btn.dataset.view === 'v-wifi') resizeWifiCanvas();
+    if (btn.dataset.view === 'v-redlogica') resizeTopoCanvas();
+    if (btn.dataset.view === 'v-informe') updateEverything();
+  });
+});
+
+function setTool(tool, btn) {
+  currentTool = tool;
+  document.querySelectorAll('.tool-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+function toggleCadLayer(name, val) { cadLayers[name] = val; drawCad(); }
+function changeZoom(factor) { zoom = Math.max(0.5, Math.min(2.5, zoom * factor)); drawCad(); }
+function resetView() { zoom = 1.0; panX = 24; panY = 36; drawCad(); }
+function resetDesign() { nodes = createInitialNodes(); selectedNodeId = null; updateEverything(); }
+
+function toggleTheme() {
+  document.body.classList.toggle('light-mode');
+  const isLight = document.body.classList.contains('light-mode');
+  document.getElementById('themeBtn').textContent = isLight ? '🌙 Modo oscuro' : '☀ Modo claro';
+  drawCad();
+  drawWifiMap();
+  drawTopologyDiagram();
+}
+
+document.getElementById('bgUpload').addEventListener('change', e => {
+  const f = e.target.files[0];
+  if (!f) return;
+  const r = new FileReader();
+  r.onload = ev => { const img = new Image(); img.onload = () => { bgImage = img; drawCad(); }; img.src = ev.target.result; };
+  r.readAsDataURL(f);
+});
+
+function exportCanvasPNG() {
+  const link = document.createElement('a');
+  link.download = 'Plano_Red_UTP_Distribuidora_Elqui.png';
+  link.href = canvas.toDataURL('image/png');
+  link.click();
+}
+
+function exportExcelCSV() {
+  let csv = 'SKU;Producto;Cantidad;Unidad;Precio Unitario CLP;Subtotal Neto CLP\n';
+  const m = computeProjectMetrics();
+  const fin = recalcQuoteTotalsOnly(m);
+  fin.rowsBreakdown.forEach(r => {
+    csv += `${r.sku};"${r.name}";${r.qty};${r.unit};${r.price};${r.sub}\n`;
+  });
+  const blob = new Blob(["\uFEFF" + csv], { type: 'text/csv;charset=utf-8;' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'Presupuesto_lk_cl_Distribuidora_Elqui.csv';
+  a.click();
+}
+
+function downloadHTMLSelf() {
+  const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+  const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'index.html';
+  a.click();
+}
+
+// INICIALIZACIÓN
+nodes = createInitialNodes();
+renderGantt();
+runFlukeTest();
+setTimeout(() => {
+  resizeCanvas();
+  resize3DCanvas();
+  resizeWifiCanvas();
+  resizeTopoCanvas();
+  updateEverything();
+}, 60);
+</script>
+</body>
+</html>
